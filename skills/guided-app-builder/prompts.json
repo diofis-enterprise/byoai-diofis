@@ -1,0 +1,5 @@
+{
+  "start_discovery": "Begin stage 1 for this idea.",
+  "lock_prd": "Read project_get_context and lock the PRD after confirmation.",
+  "slice_tasks": "Read project_get_context and slice frontend-first tasks by phase and layer."
+}

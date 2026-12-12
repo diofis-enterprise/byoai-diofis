@@ -14,7 +14,8 @@ db.exec(
   "CREATE TABLE IF NOT EXISTS projects(owner TEXT,id TEXT,state TEXT,PRIMARY KEY(owner,id))",
 );
 const resources = new Map<string, string>();
-const catalog = [];
+const catalog: { name: string; description: string }[] = [];
+const shortcuts = new Map<string, { uri: string; step: string }>();
 for (const folder of readdirSync("skills")) {
   const root = "skills/" + folder;
   if (!existsSync(root + "/SKILL.md")) continue;
@@ -27,6 +28,25 @@ for (const folder of readdirSync("skills")) {
     !description.trim()
   )
     throw Error(folder);
+  if (existsSync(root + "/prompts.json")) {
+    const manifest = z
+      .record(z.string(), z.string().min(1))
+      .parse(JSON.parse(readFileSync(root + "/prompts.json", "utf8")));
+    for (const [key, step] of Object.entries(manifest)) {
+      if (
+        !/^[a-z][a-z0-9_]{0,63}$/.test(key) ||
+        shortcuts.has(key) ||
+        [
+          "start_module",
+          "create_module",
+          "list_skills",
+          "run_next_task",
+        ].includes(key)
+      )
+        throw Error("Invalid or duplicate prompt " + key);
+      shortcuts.set(key, { uri: "skill://" + name + "/SKILL.md", step });
+    }
+  }
   catalog.push({ name, description });
   resources.set("skill://" + name + "/SKILL.md", raw);
   if (existsSync(root + "/references"))
@@ -40,8 +60,9 @@ for (const folder of readdirSync("skills")) {
 resources.set("skill://catalog", JSON.stringify(catalog));
 type State = {
   project_name: string;
-  stack_mode: string;
-  delivery_mode: string;
+  module_name?: string;
+  stack_mode?: string;
+  delivery_mode?: string;
   docs: Record<string, string>;
   log: unknown[];
 };
@@ -71,34 +92,33 @@ function server(owner: string) {
   s.prompt("list_skills", () =>
     prompt("Read skill://catalog and list available skills."),
   );
-  s.prompt("start_discovery", { initial_idea: str }, (a) =>
+  for (const [key, { uri, step }] of shortcuts) {
+    if (key === "start_discovery")
+      s.prompt(key, { initial_idea: str }, (a) =>
+        prompt("Read " + uri + ". " + step + " " + a.initial_idea),
+      );
+    else
+      s.prompt(key, id, (a) =>
+        prompt("Read " + uri + ". " + step + " Project: " + a.project_id),
+      );
+  }
+  s.prompt("run_next_task", id, (a) =>
     prompt(
-      "Follow skill://guided-app-builder/SKILL.md stage 1 for " +
-        a.initial_idea,
+      "Read project_get_context for " +
+        a.project_id +
+        ". If private memory is unavailable, request access before continuing. Follow the stored module_name via skill://{module_name}/SKILL.md when present. If the assigned module is missing, stop and ask for restoration. If unassigned, use the saved task instructions or ask which module applies. Never infer a module from the stack. Run only the active task. Stop at gates for explicit user approval.",
     ),
   );
-  for (const [name, step] of Object.entries({
-    lock_prd: "Lock PRD after confirmation",
-    slice_tasks: "Slice frontend-first tasks by phase and layer",
-    run_next_task: "Run only the active task. Stop at gates.",
-  }))
-    s.prompt(name, id, (a) =>
+  if (resources.has("skill://module-author/SKILL.md"))
+    s.prompt("create_module", { field: str, outcome: str }, (a) =>
       prompt(
-        "Follow skill://guided-app-builder/SKILL.md. Read project_get_context for " +
-          a.project_id +
-          ". " +
-          step,
+        "Read skill://module-author/SKILL.md and guide the expert in their language. Field and desired outcome: " +
+          JSON.stringify(a),
       ),
     );
-  s.prompt("create_module", { field: str, outcome: str }, (a) =>
-    prompt(
-      "Read skill://module-author/SKILL.md and guide the expert in their language. Field and desired outcome: " +
-        JSON.stringify(a),
-    ),
-  );
   s.prompt("start_module", { module_name: str, goal: str }, (a) => {
     const uri = "skill://" + a.module_name + "/SKILL.md";
-    if (!resources.has(uri))
+    if (!catalog.some((m) => m.name === a.module_name))
       throw Error("Unknown module. Read skill://catalog");
     return prompt(
       "Read " + uri + " and follow its workflow for this goal: " + a.goal,
@@ -123,15 +143,36 @@ function server(owner: string) {
   }
   s.tool(
     "project_init",
-    { project_name: str, stack_mode: str, delivery_mode: str },
-    (a) =>
-      save(randomUUID(), { ...a, docs: { MEMORY: "Gate 0" }, log: [] }, "init"),
+    {
+      project_name: str,
+      module_name: str.optional(),
+      stack_mode: str.optional(),
+      delivery_mode: str.optional(),
+    },
+    (a) => {
+      if (a.module_name && !catalog.some((m) => m.name === a.module_name))
+        throw Error("Unknown module");
+      return save(
+        randomUUID(),
+        { ...a, docs: { MEMORY: "" }, log: [] },
+        "init",
+      );
+    },
   );
   s.tool(
     "project_save_artifact",
     {
       ...id,
-      artifact_type: z.enum(["PRD", "TASKS", "AGENTS", "MEMORY"]),
+      artifact_type: z.enum([
+        "PRD",
+        "TASKS",
+        "AGENTS",
+        "MEMORY",
+        "BRIEF",
+        "INPUT",
+        "OUTPUT",
+        "NOTES",
+      ]),
       content: z.string().max(250000),
     },
     (a) => {
@@ -160,6 +201,7 @@ function server(owner: string) {
         a.scope === "full"
           ? p
           : {
+              module_name: p.module_name,
               stack: p.stack_mode,
               active,
               phase: a.scope === "current_phase" ? phase : undefined,
@@ -169,7 +211,12 @@ function server(owner: string) {
   );
   s.tool(
     "task_complete",
-    { ...id, task_id: str, files_changed: z.array(str), decision_note: str },
+    {
+      ...id,
+      task_id: str,
+      files_changed: z.array(str).optional(),
+      decision_note: str,
+    },
     (a) => {
       const p = read(a.project_id);
       if (pointer(p).task_id !== a.task_id) throw Error("Not active");
@@ -189,7 +236,18 @@ function server(owner: string) {
   for (const row of db
     .prepare("SELECT id FROM projects WHERE owner=?")
     .all(owner))
-    for (const k of ["pointer", "prd", "tasks", "log"]) {
+    for (const k of [
+      "pointer",
+      "prd",
+      "tasks",
+      "log",
+      "brief",
+      "input",
+      "output",
+      "notes",
+      "memory",
+      "agents",
+    ]) {
       const uri = "memory://projects/" + row.id + "/" + k;
       s.resource(uri, uri, async () => {
         const p = read(String(row.id));

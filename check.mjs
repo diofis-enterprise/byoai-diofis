@@ -64,5 +64,90 @@ assert.equal(
   (await call("gate_approve", { project_id, gate_id: "G1" })).task_id,
   "B",
 );
+const project = await call("project_init", {
+  project_name: "Rekap",
+  module_name: "fleet-downtime",
+});
+const ref = { project_id: project.project_id };
+assert.equal(
+  (await call("project_get_context", ref)).module_name,
+  "fleet-downtime",
+);
+for (const artifact_type of ["BRIEF", "INPUT", "OUTPUT", "NOTES"])
+  await call("project_save_artifact", {
+    ...ref,
+    artifact_type,
+    content: "sample",
+  });
+assert.equal(
+  (await call("project_get_context", { ...ref, scope: "full" })).docs.OUTPUT,
+  "sample",
+);
+await call("project_save_artifact", {
+  ...ref,
+  artifact_type: "TASKS",
+  content: "- [ ] T1 Rekap",
+});
+assert.equal(
+  (await call("task_complete", { ...ref, task_id: "T1", decision_note: "ok" }))
+    .status,
+  "done",
+);
+const next = await a.getPrompt({ name: "run_next_task", arguments: ref });
+assert.doesNotMatch(next.messages[0].content.text, /guided-app-builder/);
+const names = (await pub.listPrompts()).prompts.map((p) => p.name);
+assert.equal(names.includes("lock_prd"), !process.env.NO_BUILDER);
+if (!process.env.NO_BUILDER)
+  assert.match(
+    (
+      await pub.getPrompt({
+        name: "start_discovery",
+        arguments: { initial_idea: "app" },
+      })
+    ).messages[0].content.text,
+    /guided-app-builder/,
+  );
+assert.match(
+  (
+    await pub.getPrompt({
+      name: "start_module",
+      arguments: { module_name: "fleet-downtime", goal: "delay" },
+    })
+  ).messages[0].content.text,
+  /fleet-downtime/,
+);
+assert(
+  (
+    await a.callTool({
+      name: "project_init",
+      arguments: { project_name: "unknown", module_name: "missing" },
+    })
+  ).isError,
+);
+const unassigned = await call("project_init", { project_name: "Standalone" });
+assert.equal(unassigned.status, "awaiting_tasks");
+for (const key of ["start_discovery", "lock_prd", "slice_tasks"]) {
+  assert.equal(names.includes(key), !process.env.NO_BUILDER);
+  if (key !== "start_discovery" && !process.env.NO_BUILDER) {
+    assert.match(
+      (await a.getPrompt({ name: key, arguments: { project_id } })).messages[0]
+        .content.text,
+      /guided-app-builder/,
+    );
+  }
+}
+const catalog = JSON.parse(
+  (await pub.readResource({ uri: "skill://catalog" })).contents[0].text,
+);
+assert.equal(
+  catalog.some((item) => item.name === "guided-app-builder"),
+  !process.env.NO_BUILDER,
+);
+assert.equal(
+  (await b.listResources()).resources.some((r) =>
+    r.uri.includes(ref.project_id),
+  ),
+  false,
+);
 console.log("OK");
 await Promise.all([a, b, pub].map((c) => c.close()));
