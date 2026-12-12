@@ -45,3 +45,7 @@ Gunakan list_skills untuk memilih, lalu start_module dengan module_name dan goal
 Unduh [studio.html](docs/studio.html) melalui tombol Download raw file di GitHub dan buka di browser. Pilih Buat modul, Perbaiki modul atau Pakai modul. Salin panduan ke chat AI pilihanmu. Untuk kontribusi, tempel dokumen akhir ke Studio dan unduh draf sebelum menutup halaman. Pengajuan ke GitHub bersifat publik dan opsional. Pengelola mengurus PR. Untuk klien MCP, gunakan create_module atau improve_module.
 
 Baca [arah produk](PRODUCT_DIRECTION.md). Pengelola dapat memperbarui Studio dengan node studio/build.mjs dari checkout berisi modul publik saja.
+
+## Serah terima pengembangan
+
+Mulai dari [panduan agen](AGENTS.md), [posisi terakhir](PROJECT_MEMORY.md) dan [antrean tugas](TASKS.md). Lihat [contoh instruksi sesi baru](KICKSTART_AGENT.md#sesi-baru-untuk-deepseek-atau-agen-lain).
