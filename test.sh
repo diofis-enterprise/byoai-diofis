@@ -1,0 +1,8 @@
+set -e
+npm run build
+DATA_DIR=$(mktemp -d) PORT=3901 API_KEY_OPTIONAL=demo-a,demo-b node dist/server.js &
+pid=$!
+trap 'kill $pid' EXIT
+sleep 1
+curl -fsS http://127.0.0.1:3901/health
+node check.mjs
