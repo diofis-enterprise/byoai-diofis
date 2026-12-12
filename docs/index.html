@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>BYOAI — Katalog skill AI | Diofis Enterprise</title>
+  <title>BYOAI — Katalog modul keahlian | Diofis Enterprise</title>
   <style>
     * {
       box-sizing: border-box;
@@ -116,9 +116,11 @@
     <small>BRING YOUR OWN AI / MCP</small>
     <h1>Bawa AI kamu.<br /><em>Bagikan keahlianmu.</em></h1>
     <p>
-      Gunakan AI yang sudah kamu punya untuk membangun aplikasi atau mengubah
-      cara kerjamu menjadi panduan yang bisa dipakai tim.
+      Pilih metode kerja dari katalog atau ajarkan caramu kepada tim. Di klien
+      MCP, buka <code>list_skills</code>, lalu pilih
+      <code>start_module</code> dan tulis tujuanmu.
     </p>
+    <a class="cta" href="./studio.html">Buka Studio Pakar ↗</a>
   </header>
   <main>
     <article style="grid-column: 1/-1; background: #f5dfac">
@@ -130,24 +132,41 @@
         menyusun draf dan menguji hasilnya.
       </p>
       <p>
-        Di klien MCP, pilih <code>create_module</code>. Isi bidang dan hasil
-        yang diinginkan. Gunakan data fiktif. Tinjau draf sebelum mengajukannya
-        lewat GitHub.
+        Buka Studio Pakar untuk membuat atau memperbaiki modul lewat AI kamu.
+        Simpan draf pribadi atau ajukan untuk ditinjau.
       </p>
-      <a
-        class="cta"
-        href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/module-author/SKILL.md"
-        >Buka panduan pakar ↗</a
-      >
+      <a class="cta" href="./studio.html">Mulai wawancara ↗</a>
       <a
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/module-author/references/template.md"
         >Contoh kasus</a
       >
     </article>
     <article>
-      <small>01 / KATALOG SKILL</small>
+      <small>OPERASI / FLEET DOWNTIME</small>
+      <h2>Berapa lama armada terdampak?</h2>
+      <p>
+        Unit A berhenti pukul 08.00–08.20 dan B pukul 08.10–08.30. Keduanya
+        terdampak bersamaan selama 10 menit. Total waktu kalender terdampak
+        adalah 30 menit.
+      </p>
+      <p>
+        Gunakan <code>fleet-downtime</code> untuk memeriksa durasi dan irisan
+        setiap kejadian.
+      </p>
+      <a
+        class="cta"
+        href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/fleet-downtime/SKILL.md"
+        >Buka modul ↗</a
+      >
+      <a
+        href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/fleet-downtime/references/cases.md"
+        >Kasus uji</a
+      >
+    </article>
+    <article>
+      <small>TEKNOLOGI / APLIKASI</small>
       <h2>Guided App Builder</h2>
-      <p>Coba mulai dengan kalimat ini di AI kamu setelah memasang skill.</p>
+      <p>Pilih <code>guided-app-builder</code> dan ceritakan ide aplikasimu.</p>
       <blockquote>
         “Saya ingin bikin aplikasi untuk mencatat pesanan warung.”
       </blockquote>
@@ -158,15 +177,15 @@
       <a
         class="cta"
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/guided-app-builder/SKILL.md"
-        >Buka skill ↗</a
+        >Buka modul ↗</a
       >
       <a
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/guided-app-builder/references/artifact-templates.md"
         >Lihat template</a
       >
     </article>
-    <article>
-      <small>02 / KONEKSI LOKAL</small>
+    <article style="grid-column: 1/-1">
+      <small>KONEKSI LOKAL</small>
       <h2>Hubungkan lewat MCP</h2>
       <p>
         Jalankan server di komputer kamu sesuai

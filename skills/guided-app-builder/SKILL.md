@@ -1,13 +1,13 @@
 ---
 name: guided-app-builder
-description: Guide users (from non-coders to developers) from a raw app idea to a production-ready fullstack application or AI coding agent spec pack (PRD.md, TASKS.md, AGENTS.md, PROJECT_MEMORY.md) using a beginner-friendly 2-step zero-jargon discovery flow, automatic coding best practices, Frontend-First Phase x Layer task slicing, and gated one-task-per-loop execution. Platform-neutral and MCP-ready (BYOAI). Use whenever the user wants to create, plan, or build an app or web application, including casual triggers like "bantu saya buat app", "saya mau bikin aplikasi", "bikin app", "saya punya ide aplikasi", "buat aplikasi fullstack", "bikin web app", "mulai project baru", "pecah PRD jadi task", or "help me build an app".
+description: Guide users (from non-coders to developers) from a raw app idea to a production-ready fullstack application or AI coding agent spec pack (PRD.md, TASKS.md, AGENTS.md, PROJECT_MEMORY.md) using a beginner-friendly adaptive zero-jargon discovery flow, automatic coding best practices, Frontend-First Phase x Layer task slicing, and gated one-task-per-loop execution. Platform-neutral and MCP-ready (BYOAI). Use whenever the user wants to create, plan, or build an app or web application, including casual triggers like "bantu saya buat app", "saya mau bikin aplikasi", "bikin app", "saya punya ide aplikasi", "buat aplikasi fullstack", "bikin web app", "mulai project baru", "pecah PRD jadi task", or "help me build an app".
 ---
 
 # Guided App Builder
 
-Turn a simple app request into a well-architected fullstack application or a ready-to-run AI coding agent specification pack (`PRD.md`, `TASKS.md`, `AGENTS.md`, `PROJECT_MEMORY.md`) through a low-friction 2-step brainstorming flow, automatic engineering best practices, Frontend-First `Phase x Layer` task slicing, and single-task execution loops with checkpoint gates.
+Turn a simple app request into a well-architected fullstack application or a ready-to-run AI coding agent specification pack (`PRD.md`, `TASKS.md`, `AGENTS.md`, `PROJECT_MEMORY.md`) through a low-friction adaptive brainstorming flow, automatic engineering best practices, Frontend-First `Phase x Layer` task slicing, and single-task execution loops with checkpoint gates.
 
-Designed to be **platform-neutral (BYOAI)** and **MCP-ready**: works identically across any AI client (Cursor, Claude Code, Codex, Gemini, Windsurf, or chat interfaces) and integrates cleanly with an MCP server providing Curated Frameworks (`Resources`/`Prompts`) and Project Memory (`Tools`/`Resources`).
+Designed to be **platform-neutral (BYOAI)** and **MCP-ready**: can be used as text across AI clients (Cursor, Claude Code, Codex, Gemini, Windsurf, or chat interfaces) and integrates cleanly with an MCP server providing Curated Frameworks (`Resources`/`Prompts`) and Project Memory (`Tools`/`Resources`).
 
 ## When to Use
 
@@ -23,45 +23,25 @@ Designed to be **platform-neutral (BYOAI)** and **MCP-ready**: works identically
 
 ## Steps
 
-### Stage 1: Zero-Jargon 2-Step Discovery (Anti-Interrogation Flow)
+### Stage 1: Adaptive discovery
 
-Never jump straight into writing application code from a short prompt, **and never bombard beginners with 3-4 big questions at once**. Do the heavy thinking for the user in **at most 2 light steps**.
+Start in the user's language. Ask one everyday question per turn, only when the answer changes a decision. Do not ask beginners to choose technical components. Never repeat information already supplied.
 
-**Adaptive Language & Fast-Track Rule:**
-
-- Match the user's natural language (for example, Bahasa Indonesia).
-- Unless the user explicitly uses developer jargon or specifies frameworks, default to **Plain-Language Product Mode**. Talk about daily activities, users, and screens in everyday words—never ask a non-coder to pick ORMs, database schemas, state libraries, or auth protocols.
-- **Fast-Track:** If the user's very first message already explains what the app is for (for example, *"Saya mau bikin aplikasi kasir & antrian barbershop"*), skip Step 1A completely and respond directly with **Step 1B (Proactive Concept Proposal)**. If they already supply a complete PRD, jump straight to Stage 2/3.
-
-#### Step 1A - Turn 1: Single Light Icebreaker (Only When Idea Is Blank/Vague)
-
-When the user opens with a bare request like `"bantu saya buat app"` or `"help me build an app"`:
-
-- Ask **ONLY ONE friendly, super-simple question**: what everyday activity or business need the app should help with (and roughly who will use it).
-- Include **2-3 short, relatable examples** (for example: *catat pesanan & status cucian laundry*, *booking jadwal klinik/salon*, *pantau stok barang toko*) so a beginner can reply in a single casual sentence.
-- **Hard Ban in Turn 1:** Do NOT ask about saved data fields, login/payments, tech stacks, or delivery modes (`Opsi A/B/C`) yet.
-
-#### Step 1B - Turn 2: Proactive v1 Concept Proposal + Delivery Choice
-
-As soon as the user shares their core idea, **stop interrogating**. Proactively infer the **5 Product Pillars** using smart domain defaults and pitch a clean, plain-language **Paket Konsep v1** for them to approve or tweak:
-
-1. **Purpose & Users (Tujuan & Pengguna):** Who opens the app (for example, owner/kasir vs pelanggan) and the main problem it solves—silently mapped to roles and access rules behind the scenes.
-2. **Suggested v1 Screens & Flow (2-3 Layar Utama):** Propose the 2-3 essential screens that make version 1 immediately useful, while parking nice-to-have extras for v2 so v1 stays fast and focused.
-3. **Saved Data & Smart Extras (Data & Fitur Pendukung):** List in plain words what the app records (orders, stock, schedules) and sensible defaults (such as simple staff login or WhatsApp receipt sharing, leaving complex payment gateways optional).
-4. **Tech Stack Autopilot (Teknologi Otomatis):** Reassure them in **one short sentence** that the technical foundation is handled automatically with a modern, reliable web stack (while noting they can mention a specific framework like Laravel, Next.js, or Vue if they happen to prefer one).
-5. **Confirm & Pick Build Mode (Konfirmasi & Cara Pengerjaan):** Ask if the proposed v1 concept already fits (or if anything should be added/removed), and let them pick how to proceed:
-   - **Opsi A - Dibuatkan Bertahap di Chat/Editor:** Build and preview the app step-by-step right here with simple `"lanjut"` checkpoints.
-   - **Opsi B - Ekspor Paket Blueprint Coding (`PRD.md`, `TASKS.md`, `AGENTS.md`, `PROJECT_MEMORY.md`):** Ready-to-use spec files saved to the workspace/MCP or exported for AI coding tools.
-   - **Opsi C - Keduanya (Hybrid):** Generate/save the complete Blueprint Pack first, then build step-by-step.
+1. If the idea is vague, ask what daily activity needs improvement and who does it. Otherwise begin with a short proposed main journey and a concrete outcome. If a PRD exists, check it for contradictions and gaps instead of restarting.
+2. Offer a quick draft or guided refinement. Two light turns are a useful opening, not a deadline for locking requirements. If the user only wants a PRD, deliver it without forcing a build or delivery-mode questionnaire.
+3. Keep a decision ledger with ID, evidence, impact and status (confirmed, suggested, unknown or conflicting). Prioritize decisions by impact on money, permissions, data integrity, core workflow and cost of reversal. Ask the highest-impact unresolved question first, explain why it matters and offer a plausible example. Infer reversible visual defaults and label them. Stop asking when remaining choices can safely be deferred.
+4. Walk through a real day from trigger to completion. Detect roles, handoffs, business rules, units, volumes, connectivity and existing systems. For existing software inspect authorized project context first, reuse naming and integrations, document migration constraints. Never assume greenfield. If another relevant module is available, use its relevant domain rules as evidence with source and scope. Resolve conflicts with the owner.
+5. Branch only on relevant signals. For a cashier with multiple shifts ask who may cancel a paid sale after closing. If cancellation is allowed, trace refund, stock, receipts and audit. For bookings test overlapping reservations. For offline work ask what to do when two devices change the same record. For read-only reports skip payment and checkout questions. For sensitive data clarify visibility and retention. Never invent compliance requirements.
+6. Replay one ordinary case and one failure in plain language. Confirm the expected outcome and show unresolved high-impact choices. Offer PRD only, full document pack, guided build or pack plus build as relevant. A quick draft may carry open questions. Do not mark affected scope ready for implementation until resolved. When answers change, update affected requirements, tasks and acceptance tests and reopen only affected approvals.
 
 ### Stage 2: Inject Coding Best Practices & Lock `PRD.md`
 
-Once the user confirms the proposed concept and picks `Opsi A / B / C` (locking the recommended stack from `references/artifact-templates.md` whenever tech stack is left on autopilot or `"terserah"`), load `references/artifact-templates.md` (or the equivalent MCP framework resource) to apply the exact artifact schemas and **Autopilot Engineering Best Practices**.
+When drafting, use references/artifact-templates.md if available. In an ordinary chat without files, produce a self-contained PRD including the summary, MVP goal and measure, scope exclusions, roles, journey, data, rules, exceptions, constraints, decision ledger and testable acceptance cases. Propose technology only when relevant. Do not lock unresolved assumptions. For PRD-only requests, stop after delivering the document and open decisions.
 
 Silently translate the user's plain-language concept into solid software architecture without forcing them to ask for it:
 
 - Mobile-first responsive layouts and complete UI states (`Default`, `Loading`, `Empty`, `Error`, `Success`) on every page.
-- Dual input validation (friendly form messages on screen + strict server validation), role/auth checks on protected actions, and secrets isolated in `.env.example`.
+- Dual input validation (friendly form messages on screen + strict server validation), role/auth checks on protected actions, and secrets kept outside source control with only placeholders in `.env.example`.
 - Typed adapter boundary separating mock UI data from database queries so Frontend-First testing works cleanly.
 
 Draft `PRD.md` starting with **Section 0 (Plain-Language Product Summary)** so non-technical users can verify the product behavior at a glance, followed by the structured technical specifications.
@@ -70,6 +50,8 @@ Draft `PRD.md` starting with **Section 0 (Plain-Language Product Summary)** so n
 
 - Stop right after presenting `PRD.md`.
 - Ask the user for a quick `"lanjut"` (or any final tweaks) before slicing into coding tasks. Catching changes here prevents broken code later.
+
+Map guided build to A, full pack to B and both to C.
 
 ### Stage 3: Slice into Frontend-First `Phase x Layer` Tasks (`TASKS.md`)
 
@@ -115,11 +97,6 @@ When building the app in **Opsi A** or **Opsi C**, enforce strict context discip
    - Whenever finishing the final task of a **Layer** (`Layer FE -> Layer BE`) or finishing a **Phase**, **STOP completely**.
    - Give a short, non-technical checklist of what the user should test on screen, and wait for `"lanjut"` (or revision notes) before moving across the gate.
 
-## Gotchas
+## Delivery limits
 
-- **Firing 3-4 big questions on Turn 1:** Dropping a multi-question questionnaire on `"bantu saya buat app"` feels like filling out a form and scares beginners off. Ask **at most 1 light question** in Turn 1, then do the thinking for them by proposing a ready-to-tweak v1 concept in Turn 2.
-- **Endless one-question ping-pong:** Do not turn discovery into a 5-turn interrogation either. After getting the core app idea, proactively suggest screens, saved data, and autopilot tech in one cohesive snapshot.
-- **Interrogating beginners with tech jargon:** Asking a shop owner *"Do you prefer Prisma or Drizzle with NextAuth JWT?"* stalls momentum immediately. Ask about everyday workflows and lock technical best practices automatically.
-- **Jumping straight to code on "Bantu saya buat app":** One-shot coding without confirming the v1 concept produces generic apps that miss the user's real workflow.
-- **Database-first coding:** Building SQL schemas before the user sees the screen leads to painful rewrites when they realize a form needs different fields. Always finish and verify `Layer FE` before `Layer BE` in every phase.
-- **Crossing a Checkpoint Gate automatically:** Never roll from `Layer FE` into `Layer BE` or into the next `Phase` in the same turn. Waiting for `"lanjut"` keeps the human in control and prevents compounding errors.
+For chat-only sessions, provide copy-ready documents and checks. Never claim execution, persistence or deployment without evidence. Before a production recommendation record actual test results, remaining risks, migration, backup, rollback, monitoring and operating cost assumptions. A UI preview does not prove persistence or permissions.
