@@ -7,3 +7,7 @@ Baca [visi](PRODUCT_VISION.md), [kontrak produk](PRD.md) dan [roadmap](ROADMAP.m
 3. Untuk perubahan inti, pertahankan proyek lama, akses anonim ke katalog, pemisahan pemilik dan instalasi tanpa layanan Diofis. Jalankan npm ci dan bash test.sh dengan Node.js 24 di Linux.
 4. Periksa hasil metode secara terpisah bersama pakar. Catat bukti dan batas tes di PR. Perbarui ROADMAP.md bila status berubah.
 5. Publikasikan hanya docs/ melalui Pages. Jangan menaruh database, token atau konfigurasi privat di sana. Verifikasi layanan publik secara terpisah sebelum menyebutnya aktif.
+
+## Verifikasi Studio Pakar
+
+Baca [arah produk](PRODUCT_DIRECTION.md). Daftarkan hanya modul yang boleh disebarluaskan dalam daftar eksplisit studio/build.mjs. Bangun dengan `node studio/build.mjs`. Jangan edit docs/studio.html secara manual. Tes standar mengecek sinkronisasi hasil build. Untuk tes browser opsional di Linux, pasang playwright-core dan @sparticuz/chromium di lingkungan pengujian terisolasi dan jalankan `node studio/check-browser.mjs` dari root repo. Uji ini memakai draf sintetis dan tidak mengirim usulan publik.

@@ -57,7 +57,16 @@ When the user does not specify technical coding standards (for example, non-code
 - <Validation & security: client + server schema validation, protected mutations, `.env.example`>
 - <Responsive target: mobile-first + desktop support>
 
-## 7. Out of Scope for v1 (Saved for v2)
+## 7. Decision ledger and operating constraints
+- D1 | confirmed / suggested / unknown / conflicting | source | impact | owner
+- Existing workflows, data migration, connectivity, accessibility, scale, cost and availability targets. Mark unknowns explicitly. Prefer existing infrastructure over new defaults.
+
+## 8. Acceptance and delivery
+- R1 | D1 | actor and rule | task ID once planned | acceptance test ID
+- Given starting conditions, when the user acts, then specify observable results and data changes. Cover normal, failed and unauthorized actions where applicable. Include duplicate requests and recovery for transactions.
+- List unresolved blockers, rollout, backup, rollback and success measurements. Distinguish planned tests from observed results.
+
+## 9. Out of Scope for v1 (Saved for v2)
 - <Deferred feature 1>
 - <Deferred feature 2>
 ```
@@ -75,6 +84,8 @@ Execution Rules:
 3. STOP completely at every `[CHECKPOINT GATE]` and wait for explicit user confirmation (`"lanjut"`).
 
 ---
+
+For each task include requirement IDs, acceptance IDs, verification method and actual evidence when executed. Block work that depends on an unresolved decision.
 
 ## Phase 0: Foundation & App Shell
 

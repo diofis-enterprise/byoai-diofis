@@ -19,3 +19,9 @@ Status berdasarkan bukti yang tersedia di repo. Setiap perubahan status perlu me
 3. Jalankan server tanpa folder guided-app-builder. Katalog, modul pakar dan tugas umum harus tetap berfungsi. Pasang kembali dan cek pintasan lama.
 
 Prioritas berikutnya adalah instalasi mandiri yang dapat direproduksi. Aktivasi katalog statis dapat berlangsung terpisah.
+
+## Jalur pengguna dan pakar
+
+Rujukan keputusan ada di [PRODUCT_DIRECTION.md](PRODUCT_DIRECTION.md). Tahap 5 mencakup Studio statis untuk memakai, membuat dan memperbaiki modul. Saat ini tersedia pertukaran teks melalui clipboard, draf Markdown lokal, pemeriksaan struktur dan pengajuan manual GitHub. Jalankan node studio/build.mjs setelah memperbarui panduan publik. Jangan menyertakan modul privat dalam build publik.
+
+Berikutnya lakukan uji dengan praktisi nonprogrammer di dua klien AI, ukur akurasi hasil dan beban wawancara, lalu sediakan pengajuan tanpa akun GitHub dengan moderasi. Rancang pencatatan versi, atribusi berdasarkan izin, bukti validasi per versi dan komposisi lintas modul. Tinjau lisensi sebelum distribusi luas.

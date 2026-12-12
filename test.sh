@@ -1,4 +1,5 @@
 set -eu
+node studio/build.mjs --check
 npm run build
 base=$PWD
 tmp=$(mktemp -d)

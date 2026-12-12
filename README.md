@@ -36,6 +36,12 @@ Tanpa token hanya katalog dan prompt. Untuk memori lokal, salin .env.example ke 
 
 ## Untuk pakar
 
-Pilih prompt create_module dengan field (bidang) dan outcome (hasil). Tidak perlu menulis kode. Gunakan contoh sintetis dan periksa hasil normal, kasus batas dan input tidak lengkap. Ajukan skills/<slug>/SKILL.md beserta references/cases.md melalui PR untuk ditinjau pakar dan pengelola. Hindari data pribadi dan materi tanpa izin. Setelah merge, restart server untuk memuat modul. Perbarui kartu docs/index.html secara manual.
+Pilih prompt create_module dengan field (bidang) dan outcome (hasil). Tidak perlu menulis kode. Gunakan contoh sintetis dan periksa hasil normal, kasus batas dan input tidak lengkap. Pengelola mengemas skills/<slug>/SKILL.md beserta references/cases.md melalui PR untuk ditinjau pakar dan pengelola. Hindari data pribadi dan materi tanpa izin. Setelah merge, restart server untuk memuat modul. Perbarui kartu docs/index.html secara manual.
 
 Gunakan list_skills untuk memilih, lalu start_module dengan module_name dan goal. Alur khusus aplikasi tetap tersedia lewat start_discovery. Lihat PRD.md untuk rancangan lengkap. Implementasi awal memakai node:sqlite dan satu tabel state per proyek. Jalankan bash test.sh di Linux untuk uji integrasi dengan data sementara.
+
+## Studio tanpa instalasi
+
+Unduh [studio.html](docs/studio.html) melalui tombol Download raw file di GitHub dan buka di browser. Pilih Buat modul, Perbaiki modul atau Pakai modul. Salin panduan ke chat AI pilihanmu. Untuk kontribusi, tempel dokumen akhir ke Studio dan unduh draf sebelum menutup halaman. Pengajuan ke GitHub bersifat publik dan opsional. Pengelola mengurus PR. Untuk klien MCP, gunakan create_module atau improve_module.
+
+Baca [arah produk](PRODUCT_DIRECTION.md). Pengelola dapat memperbarui Studio dengan node studio/build.mjs dari checkout berisi modul publik saja.

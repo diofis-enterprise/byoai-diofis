@@ -38,3 +38,11 @@ TASKS opsional. Format langkah adalah `- [ ] T1 Deskripsi` dengan ID unik. Gunak
 Implementasi lokal memakai Node.js 24, TypeScript strict, MCP SDK, Streamable HTTP POST /mcp, GET /health dan SQLite. Kunci Bearer terpisah memberi akses ke memori masing-masing. Tanpa kunci hanya katalog dan prompt. Kunci lokal belum mencukupi untuk layanan multi-pengguna di internet.
 
 Target publik byoai.biz.id adalah katalog statis. Target mcp.byoai.biz.id/mcp memerlukan layanan terpisah. Layanan bersama harus membatasi beban, memisahkan data dan mendukung portabilitas. Pengguna perlu mengetahui data apa yang dikirim oleh klien ke penyedia AI. Dukungan PostgreSQL dievaluasi bila ada kebutuhan konkurensi terukur.
+
+## Studio Pakar dan wawancara adaptif
+
+[Keputusan produk](PRODUCT_DIRECTION.md) menjadi acuan lintas modul. Pengguna biasa dapat memilih Pakai modul. Pakar dapat memilih Buat modul atau Perbaiki modul, membawa instruksi ke AI sendiri dan mengembalikan hasil untuk disimpan. Tidak ada API model pada halaman ini.
+
+- create_module(field, outcome) memberi panduan wawancara. improve_module(module_name, change) membawa panduan utama modul sasaran sebagai bahan suntingan. Keduanya tersedia tanpa token jika module-author terpasang.
+- Studio membaca lima bagian draf, mendukung unduh, buka ulang dan salin untuk simulasi. Isi tidak dipersistenkan oleh halaman. Pengiriman publik sengaja terpisah dan memerlukan tindakan pengguna. Pengelola menangani pengemasan dan PR.
+- Guided App Builder menerima permintaan PRD saja. Uji bahwa kebutuhan bisnis, asumsi, pengecualian, izin dan bukti penerimaan dapat ditelusuri. Jangan kunci keputusan berisiko yang belum dikonfirmasi.

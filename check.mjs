@@ -149,5 +149,24 @@ assert.equal(
   ),
   false,
 );
+const edit = await pub.getPrompt({
+  name: "improve_module",
+  arguments: { module_name: "fleet-downtime", change: "lintas shift" },
+});
+const instruction = edit.messages[0].content.text;
+for (const part of [
+  "REVISI",
+  "lintas shift",
+  "Rekap gangguan armada",
+  "## Kasus uji",
+  "## Riwayat",
+])
+  assert(instruction.includes(part));
+await assert.rejects(
+  pub.getPrompt({
+    name: "improve_module",
+    arguments: { module_name: "missing", change: "demo" },
+  }),
+);
 console.log("OK");
 await Promise.all([a, b, pub].map((c) => c.close()));
