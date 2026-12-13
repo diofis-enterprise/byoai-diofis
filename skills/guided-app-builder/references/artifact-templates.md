@@ -4,9 +4,9 @@ Use these schemas when generating `PRD.md`, `TASKS.md`, `AGENTS.md`, and `PROJEC
 
 ## Autopilot Engineering Best Practices (Injected Automatically)
 
-When the user does not specify technical coding standards (for example, non-coders focusing purely on product ideas), automatically enforce and embed these defaults into `PRD.md` and `AGENTS.md`:
+Use these engineering defaults as proposals for implementation, only after the product rules are understood. Reuse existing infrastructure where applicable. A PRD-only request may remain technology-neutral; unresolved high-impact decisions must stay open.
 
-- **Default Web Fullstack Stack (when unspecified):** Next.js (App Router) + TypeScript (`strict: true`) + Tailwind CSS + shadcn/ui + Drizzle ORM or Prisma + PostgreSQL (or Supabase).
+- **Suggested Web Fullstack Stack (only for a confirmed greenfield build when appropriate):** Next.js (App Router) + TypeScript (`strict: true`) + Tailwind CSS + shadcn/ui + Drizzle ORM or Prisma + PostgreSQL (or Supabase).
 - **UI Completeness & Responsiveness:** Mobile-first responsive layouts; every data-driven screen includes `Default`, `Loading`, `Empty`, `Error`, and `Success` feedback states.
 - **Adapter Pattern for Frontend-First Slicing:** Build `Layer FE` against typed mock data adapters (`src/lib/adapters/mock/*`) that share the exact TypeScript interface later implemented by `Layer BE` (`src/lib/adapters/db/*`), enabling clean UI testing without refactoring components later.
 - **Validation & Security Defaults:** Dual validation (client form feedback + server schema validation via Zod or framework equivalent), role/session checks on every protected route and mutation, parameterized queries via ORM, and secrets isolated in `.env` with a committed `.env.example`.
@@ -33,7 +33,7 @@ When the user does not specify technical coding standards (for example, non-code
 | --- | --- | --- |
 | <Role 1> | <Capabilities> | <Boundaries> |
 
-## 3. Locked Tech Stack (Autopilot or User-Selected)
+## 3. Technical constraints and stack (confirmed, proposed or deferred)
 - **Frontend:** <Framework, TypeScript, styling, UI kit, form/validation>
 - **Backend / API:** <Server actions or API routes, auth strategy>
 - **Database & ORM:** <DB engine, ORM>
@@ -57,7 +57,16 @@ When the user does not specify technical coding standards (for example, non-code
 - <Validation & security: client + server schema validation, protected mutations, `.env.example`>
 - <Responsive target: mobile-first + desktop support>
 
-## 7. Out of Scope for v1 (Saved for v2)
+## 7. Decision ledger and operating constraints
+- D1 | confirmed / suggested / unknown / conflicting | source | impact | owner
+- Existing workflows, data migration, connectivity, accessibility, scale, cost and availability targets. Mark unknowns explicitly. Prefer existing infrastructure over new defaults.
+
+## 8. Acceptance and delivery
+- R1 | D1 | actor and rule | task ID once planned | acceptance test ID
+- Given starting conditions, when the user acts, then specify observable results and data changes. Cover normal, failed and unauthorized actions where applicable. Include duplicate requests and recovery for transactions.
+- List unresolved blockers, rollout, backup, rollback and success measurements. Distinguish planned tests from observed results.
+
+## 9. Out of Scope for v1 (Saved for v2)
 - <Deferred feature 1>
 - <Deferred feature 2>
 ```
@@ -75,6 +84,8 @@ Execution Rules:
 3. STOP completely at every `[CHECKPOINT GATE]` and wait for explicit user confirmation (`"lanjut"`).
 
 ---
+
+For each task include requirement IDs, acceptance IDs, verification method and actual evidence when executed. Block work that depends on an unresolved decision.
 
 ## Phase 0: Foundation & App Shell
 
@@ -136,7 +147,7 @@ Execution Rules:
 You are building **<Project Name>**. Follow this protocol strictly to prevent context drift, broken imports, and unapproved scope changes.
 
 ## Source of Truth Order
-1. `PRD.md` locks product scope, pages, data shapes, security rules, and tech stack.
+1. `PRD.md` records product scope, pages, data shapes, security rules, and confirmed tech stack; unresolved decisions block affected implementation.
 2. `TASKS.md` locks execution sequence (`Phase x Layer`, Frontend-First).
 3. `PROJECT_MEMORY.md` tracks the active task pointer, conventions, and completed work.
 
