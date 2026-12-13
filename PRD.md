@@ -1,5 +1,7 @@
 # PRD: BYOAI Multi-Skill MCP Hub (`byoai.biz.id`)
 
+Bahasa Indonesia | [English](PRD.en.md)
+
 ## 1. Ringkasan Produk & Tujuan
 - **Nama Proyek:** `byoai-mcp-hub`
 - **Distribusi:** Free SaaS di `byoai.biz.id` dan opsi open-source self-hosted. Pengguna membawa AI sendiri; biaya model mengikuti penyedia pengguna.
