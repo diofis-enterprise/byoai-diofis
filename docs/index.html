@@ -4,7 +4,9 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>BYOAI — Katalog skill AI | Diofis Enterprise</title>
+  <title>BYOAI — Free SaaS &amp; Katalog Skill AI | Diofis Enterprise</title>
+  <meta name="description" content="BYOAI: katalog skill AI open-source dan layanan MCP gratis. Bawa AI sendiri atau jalankan server secara mandiri." />
+  <link rel="canonical" href="https://byoai.biz.id/" />
   <style>
     * {
       box-sizing: border-box;
@@ -113,11 +115,13 @@
     ><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a>
   </nav>
   <header>
-    <small>BRING YOUR OWN AI / MCP</small>
+    <small>BRING YOUR OWN AI / FREE SAAS / MCP</small>
     <h1>Bawa AI kamu.<br /><em>Bagikan keahlianmu.</em></h1>
     <p>
       Gunakan AI yang sudah kamu punya untuk membangun aplikasi atau mengubah
-      cara kerjamu menjadi panduan yang bisa dipakai tim.
+      cara kerjamu menjadi panduan yang bisa dipakai tim. Akses katalog dan
+      prompt BYOAI tanpa instalasi server. Biaya model tetap mengikuti penyedia
+      AI pilihanmu.
     </p>
   </header>
   <main>
@@ -166,19 +170,19 @@
       >
     </article>
     <article>
-      <small>02 / KONEKSI LOKAL</small>
+      <small>02 / KONEKSI REMOTE MCP</small>
       <h2>Hubungkan lewat MCP</h2>
       <p>
-        Jalankan server di komputer kamu sesuai
-        <a href="https://github.com/diofis-enterprise/byoai-diofis#lokal"
-          >panduan instalasi</a
-        >. Tambahkan konfigurasi ini ke klien yang mendukung Streamable HTTP.
+        Tambahkan endpoint layanan bersama ini ke klien yang mendukung
+        Streamable HTTP. Katalog dan prompt tidak memerlukan kunci; memori
+        proyek memerlukan akses dari pengelola. Untuk menjalankan sendiri,
+        ikuti <a href="https://github.com/diofis-enterprise/byoai-diofis#lokal-self-hosted">panduan self-hosting</a>.
       </p>
       <pre id="config">
 {
   "mcpServers": {
     "byoai": {
-      "url": "http://127.0.0.1:3001/mcp"
+      "url": "https://byoai.biz.id/mcp"
     }
   }
 }</pre>
