@@ -1,6 +1,6 @@
 # AGENTS.md — BYOAI working agreement
 
-**Feature development is PAUSED.** Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md), [TASKS.md](TASKS.md) and [ROADMAP.md](ROADMAP.md) before acting. Do not start deferred tasks without the owner's explicit resume/scope. Documentation consolidation is allowed; no runtime changes or deployment implied.
+**Feature development is PAUSED.** Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md), [TASKS.md](TASKS.md) and [ROADMAP.md](ROADMAP.md) before acting. Do not start deferred tasks without the owner's explicit resume/scope. Documentation consolidation and the owner-authorized synthetic-only research foundation are allowed; no runtime changes or deployment implied. Read [research/README.md](research/README.md) for the isolated pilot. Real-data training, external processing and subsequent research scopes require separate authorization.
 
 ## Source of truth
 Read [PRODUCT_DIRECTION.md](PRODUCT_DIRECTION.md) for product boundaries, [PRD.md](PRD.md) for requirements, [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISIONS.md](DECISIONS.md) for interfaces, [LEARNING_LAB.md](LEARNING_LAB.md) for research/privacy, and [TEST_STRATEGY.md](TEST_STRATEGY.md) for evidence. Check actual code and refs; distinguish candidate, planned, deployed and validated. English companion docs summarize equivalent principles.
