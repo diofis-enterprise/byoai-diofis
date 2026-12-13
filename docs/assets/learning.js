@@ -10,6 +10,24 @@
     if (!response.ok) { let msg = "Request failed"; try { msg = (await response.json()).error || msg; } catch {} throw Error(msg); }
     return response.json();
   }
+  function preview() {
+    const root = el("preview");
+    root.replaceChildren();
+    try {
+      const p = JSON.parse(payload.value);
+      if (!Array.isArray(p.turns)) throw Error("Invalid turns");
+      const meta = document.createElement("p");
+      meta.textContent = [p.framework,p.client,p.model,p.language,p.outcome,p.completeness].filter(Boolean).join(" · ");
+      root.append(meta);
+      for (const t of p.turns) {
+        const box = document.createElement("article"), label = document.createElement("strong"), text = document.createElement("p");
+        label.textContent = t.role === "user" ? "Pengguna / User" : t.role === "assistant" ? "AI / Assistant" : "Invalid role";
+        text.textContent = String(t.text ?? "");
+        box.append(label,text); root.append(box);
+      }
+      if (p.feedback) { const note=document.createElement("p");note.textContent="Feedback: "+p.feedback;root.append(note); }
+    } catch { root.textContent = "JSON belum valid / Invalid JSON"; }
+  }
   function controls() {
     save.disabled = busy || !consent.checked || state === "submitted" || state === "deleted";
     remove.disabled = busy;
@@ -22,16 +40,17 @@
     save.textContent = "Setujui dan kirim / Approve and submit";
     remove.hidden = false; el("link-hint").hidden = false;
     status(state + " | SHA-256 framework (at capture): " + result.revision + " | expires: " + result.expires_at);
-    editor.hidden = false; controls();
+    editor.hidden = false; el("edit-details").open = false; preview(); controls();
   }
   async function load() {
     const fragment = location.hash.slice(1);
-    if (!fragment) { payload.value = JSON.stringify(sample,null,2); editor.hidden=false; controls(); return; }
+    if (!fragment) { payload.value = JSON.stringify(sample,null,2); editor.hidden=false; preview(); controls(); return; }
     const [id,token,...rest] = fragment.split(".");
     if (!id || !token || rest.length) {status("Invalid private link");return;}
     access = {id,token};
     try { show(await request("review",access)); } catch(e) {status(e.message);}
   }
+  payload.addEventListener("input", () => { consent.checked=false; preview(); controls(); });
   consent.addEventListener("change",controls);
   save.addEventListener("click",async () => {
     if (busy || !consent.checked || !["new","draft"].includes(state)) return;
