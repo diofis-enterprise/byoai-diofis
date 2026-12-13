@@ -19,6 +19,10 @@ Gunakan klien AI yang mendukung MCP. Akses katalog dan prompt tersedia tanpa kun
 
 Deployment layanan bersama menggunakan Cloudflare Tunnel, Traefik dan Node.js di BRIDGE; lihat [panduan deployment](deploy/README.md). Subdomain MCP bukan endpoint utama dan hanya digunakan setelah dikonfigurasi dan diverifikasi.
 
+## Learning Lab (opsional)
+
+Kontribusi wawancara yang sudah disanitasi untuk penelitian kualitas framework. Tidak ada perekaman otomatis. Pengguna meninjau, menyetujui dan dapat menghapus kontribusi melalui tautan privat. Lihat [Learning Lab](LEARNING_LAB.md).
+
 ## Lokal (self-hosted)
 
 Node.js 24, npm. Jalankan dari root repo.
@@ -31,7 +35,7 @@ npm start
 
 Cek http://127.0.0.1:3001/health dan gunakan Streamable HTTP di http://127.0.0.1:3001/mcp dari klien desktop. Katalog statis ada di docs/index.html. Konfigurasi lokal menggunakan loopback; deployment remote menggunakan allowlist host dan Origin sesuai panduan deployment. Jangan publikasikan database.
 
-Tanpa token hanya katalog dan prompt. Untuk memori lokal, salin .env.example ke .env dan isi API_KEY_OPTIONAL dengan kunci acak panjang yang berbeda per pengguna, dipisahkan koma. Jalankan node --env-file=.env dist/server.js dan atur Authorization Bearer di klien. Identitas SQLite mengikuti hash kunci sehingga rotasi memerlukan migrasi. Cadangkan data/ secara privat.
+Tanpa token tersedia katalog, prompt, tool framework read-only dan kontribusi Learning Lab opsional jika diaktifkan. Untuk memori lokal, salin .env.example ke .env dan isi API_KEY_OPTIONAL dengan kunci acak panjang yang berbeda per pengguna, dipisahkan koma. Jalankan node --env-file=.env dist/server.js dan atur Authorization Bearer di klien. Identitas SQLite mengikuti hash kunci sehingga rotasi memerlukan migrasi. Cadangkan data/ secara privat.
 
 ## Untuk pakar
 

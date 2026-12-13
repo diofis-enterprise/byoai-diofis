@@ -2,6 +2,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { DatabaseSync } from "node:sqlite";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 
 const BASE = "http://127.0.0.1:3901";
 const MCP = BASE + "/mcp";
@@ -136,7 +137,7 @@ const deleteRes = await fetch(MCP, {
 assert.equal(deleteRes.status, 405);
 assert.match(deleteRes.headers.get("allow") || "", /POST/);
 
-// --- Anonymous client: read-only surface ---------------------------
+// --- Anonymous client: framework read-only + optional contribution ---------------------------
 const pub = await connect();
 const pubServer = pub.getServerVersion();
 assert.equal(pubServer.name, "byoai");
@@ -146,6 +147,7 @@ const anonNames = [
   "create_module",
   "get_reference",
   "get_skill",
+  "learning_prepare",
   "list_skills",
   "start_module",
 ];
@@ -338,5 +340,44 @@ assert.equal(
 assert(!(await call(a, "create_module", { field: "mining", outcome: "delay" })).isError);
 assert.equal(rows(), 1, "create_module terautentikasi juga tidak menulis proyek");
 
+// Learning Lab: no recording before explicit consent; only human review route submits.
+const ldb = new DatabaseSync(process.env.DATA_DIR + "/learning.sqlite");
+const lcount = (state) => Number(ldb.prepare("SELECT count(*) AS n FROM learning_sessions WHERE state=?").get(state).n);
+assert.equal(lcount("draft"),0);assert.equal(lcount("submitted"),0);
+const sample = {framework:"guided-app-builder",client:"Gemini",language:"id",outcome:"unknown",completeness:"excerpt",turns:[{role:"user",text:"synthetic app idea"},{role:"assistant",text:"Who uses the app?"}]};
+assert((await call(pub,"learning_prepare",{...sample,consent:false})).isError);
+assert((await call(pub,"learning_prepare",{...sample,consent:true,turns:[{role:"user",text:"customer@example.com"}]})).isError);
+assert.equal(lcount("draft"),0);
+const draft=JSON.parse(firstText(await call(pub,"learning_prepare",{...sample,consent:true})));
+assert.equal(draft.status,"draft");
+assert.equal(lcount("draft"),1);assert.equal(lcount("submitted"),0);
+const exported=()=>execFileSync(process.execPath,["learning-export.mjs",process.env.DATA_DIR+"/learning.sqlite"],{encoding:"utf8"}).trim();
+assert.equal(exported(),"");
+const [lid,token]=new URL(draft.review_url).hash.slice(1).split(".");
+const access={id:lid,token};
+const api=(action,data,origin=BASE)=>fetch(BASE+"/learning-api/"+action,{method:"POST",headers:{"Content-Type":"application/json",Origin:origin},body:JSON.stringify(data)});
+assert.equal((await api("review",access,REJECTED)).status,403);
+assert.equal((await api("review",{...access,token:"0".repeat(64)})).status,400);
+assert.equal((await api("delete",{...access,token:"0".repeat(64)})).status,400);
+const review=await (await api("review",access)).json();
+assert.equal(review.state,"draft");assert.deepEqual(review.payload,sample);assert.match(review.revision,/^[0-9a-f]{64}$/);
+assert.equal((await api("submit",{...access,consent:false,payload:sample})).status,400);
+assert.equal(lcount("submitted"),0);
+const edited={...sample,feedback:"synthetic review"};
+assert.equal((await api("submit",{...access,consent:true,payload:edited})).status,200);
+assert.equal(lcount("submitted"),1);assert.equal(lcount("draft"),0);
+const exportedRow=JSON.parse(exported());assert.deepEqual(exportedRow.payload,edited);assert(!("token_hash" in exportedRow));
+assert.equal((await api("submit",{...access,consent:true,payload:edited})).status,400);
+assert.deepEqual((await (await api("review",access)).json()).payload,edited);
+assert.equal((await api("delete",access)).status,200);assert.equal(lcount("submitted"),0);assert.equal(exported(),"");
+assert.equal((await api("review",access)).status,400);
+const manual=await (await api("prepare",{...sample,consent:true})).json();
+assert.equal(manual.status,"draft");assert.equal(lcount("draft"),1);
+const [mid,mtoken]=new URL(manual.review_url).hash.slice(1).split(".");
+ldb.prepare("UPDATE learning_sessions SET expires_at=0 WHERE id=?").run(mid);
+assert.equal((await api("review",{id:mid,token:mtoken})).status,400);assert.equal(lcount("draft"),0);
+assert.equal(rows(),1,"learning must not change project memory");
+const page=await fetch(BASE+"/learning.html");assert.equal(page.status,200);assert.match(page.headers.get("content-security-policy"),/frame-ancestors 'none'/);
+ldb.close();
 console.log("OK");
 await Promise.all([a, b, pub].map((c) => c.close()));

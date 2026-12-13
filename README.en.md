@@ -20,6 +20,10 @@ Use an MCP-compatible AI client. Catalogs and prompts do not require a key; proj
 
 The shared service uses Cloudflare Tunnel, Traefik and Node.js on BRIDGE; see the [deployment guide](deploy/README.md). The MCP subdomain is an optional alias, not the primary endpoint, and requires configuration and verification.
 
+## Learning Lab (optional)
+
+Voluntary redacted interview contributions for framework-quality research. No automatic recording. Review, approve or delete a contribution through its private link. See [Learning Lab](LEARNING_LAB.md).
+
 ## Local (self-hosted)
 
 Use Node.js 24 and npm. Run from the repository root:
@@ -32,7 +36,7 @@ npm start
 
 Check http://127.0.0.1:3001/health and connect a desktop client via Streamable HTTP at http://127.0.0.1:3001/mcp. The static catalog is in `docs/index.html`. The local server uses loopback; remote deployment uses host and Origin allowlists as documented in the deployment guide. Never expose the database publicly.
 
-Without a token, only the catalog and prompts are available. For local project memory, copy `.env.example` to `.env` and set `API_KEY_OPTIONAL` to distinct long random keys for each user, separated by commas. Run `node --env-file=.env dist/server.js` and configure Bearer authorization in the client. SQLite identity is derived from the key hash, so rotation requires migration. Back up `data/` privately.
+Without a token, catalog, prompts, read-only framework tools and optional Learning Lab contributions (if enabled) are available. For local project memory, copy `.env.example` to `.env` and set `API_KEY_OPTIONAL` to distinct long random keys for each user, separated by commas. Run `node --env-file=.env dist/server.js` and configure Bearer authorization in the client. SQLite identity is derived from the key hash, so rotation requires migration. Back up `data/` privately.
 
 ## For experts
 

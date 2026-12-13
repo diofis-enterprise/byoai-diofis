@@ -6,6 +6,7 @@ import { mkdirSync, readdirSync, readFileSync, existsSync } from "node:fs";
 import { randomUUID, createHash } from "node:crypto";
 import matter from "gray-matter";
 import { z } from "zod";
+import { createLearningLab } from "./learning.js";
 
 const dir = process.env.DATA_DIR || "./data";
 mkdirSync(dir, { recursive: true });
@@ -100,6 +101,15 @@ function moduleStart(moduleName: string, goal: string) {
   if (!resources.has(uri)) throw Error("Unknown module. Read skill://catalog");
   return "Read " + uri + " and follow its workflow for this goal: " + goal;
 }
+const port = Number(process.env.PORT || 3001);
+const learning = process.env.LEARNING_ENABLED === "1"
+  ? createLearningLab(dir, process.env.LEARNING_PUBLIC_URL || "http://127.0.0.1:" + port, (name) => {
+      skillBody(name);
+      const prefix = "skill://" + name + "/";
+      const entries = [...resources.entries()].filter(([uri]) => uri.startsWith(prefix)).sort(([a], [b]) => a.localeCompare(b));
+      return createHash("sha256").update(JSON.stringify(entries)).digest("hex");
+    })
+  : undefined;
 function server(owner: string) {
   const s = new McpServer({ name: "byoai", version: "0.1.0" });
   for (const [uri, text] of resources)
@@ -154,6 +164,7 @@ function server(owner: string) {
   s.tool("create_module", { field: str, outcome: str }, (a) =>
     textResult(moduleAuthoring(a.field, a.outcome)),
   );
+  learning?.register(s);
   if (!owner) return s;
   function read(key: string) {
     const row = db
@@ -261,7 +272,11 @@ function server(owner: string) {
   return s;
 }
 const app = express();
-const port = Number(process.env.PORT || 3001);
+learning?.mount(app);
+if (!learning) {
+  app.use("/learning-api", (_req, res) => { res.sendStatus(404); });
+  app.get("/learning.html", (_req, res) => { res.sendStatus(404); });
+}
 app.get("/health", (_, res) =>
   res.json({ status: "ok", skills_loaded: catalog.length }),
 );
