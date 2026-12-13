@@ -1,81 +1,41 @@
-# PRD: BYOAI Multi-Skill MCP Hub (`byoai.biz.id`)
-
+# PRD — BYOAI methodology and knowledge platform
 Bahasa Indonesia | [English](PRD.en.md)
 
-## 1. Ringkasan Produk & Tujuan
-- **Nama Proyek:** `byoai-mcp-hub`
-- **Distribusi:** Free SaaS di `byoai.biz.id` dan opsi open-source self-hosted. Pengguna membawa AI sendiri; biaya model mengikuti penyedia pengguna.
-- **Domain:**
-  - `https://byoai.biz.id` — Katalog open-source, dokumentasi, dan panduan koneksi ke berbagai client AI.
-  - `https://byoai.biz.id/mcp` — Endpoint Remote MCP utama.
-  - `https://byoai.biz.id/health` — Health check.
-  - `https://mcp.byoai.biz.id/mcp` — Alias opsional, hanya setelah konfigurasi dan verifikasi.
-- **Konsep Utama (BYOAI / Zero-Token Server):** MCP Server open-source yang di-host di mesin/VPS sendiri tanpa memanggil API LLM sama sekali. Seluruh pemakaian token murni ditanggung client AI milik pengguna (Cursor, Claude Code, Windsurf, Codex, Gemini, dll.).
-- **Dua Pilar Inti:**
-  1. **Lapisan Memori & Konteks Proyek:** Menyimpan, melacak, dan menyajikan state proyek (`PRD.md`, `TASKS.md`, `PROJECT_MEMORY.md`, pointer task aktif, dan status checkpoint gate).
-  2. **Kurasi Best Practice & Multi-Skill Framework:** Auto-discovery folder `/skills/<skill-name>/` berisi `SKILL.md` dan `references/`, disajikan secara *lazy-loaded* agar hemat token di sisi pengguna.
+[Visi](PRODUCT_VISION.md) · [Arah normatif](PRODUCT_DIRECTION.md) · [Arsitektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
----
+## 1. Tujuan dan pengguna
+BYOAI menyediakan metode lintas bidang yang dapat dijalankan dengan AI milik pengguna, tanpa langganan model tambahan dari BYOAI. Pengguna memperoleh hasil yang sesuai tujuan; pakar menyusun/revisi metode tanpa coding; peneliti mengevaluasi kualitas berdasarkan bukti; pengelola menerbitkan versi yang ditinjau. App Builder bukan persyaratan bagi modul lain. Free SaaS dan self-host adalah sasaran distribusi; biaya model mengikuti penyedia pengguna.
 
-## 2. Arsitektur & Tech Stack (Self-Hosted, Zero-Token)
-- **Runtime:** Node.js (v20+) + TypeScript (`strict: true`)
-- **MCP SDK:** `@modelcontextprotocol/sdk`
-- **Transport:**
-  - **Streamable HTTP / SSE:** Untuk akses remote di `https://byoai.biz.id/mcp`.
-  - **Stdio (opsional):** Untuk pengujian lokal / self-host via `npx`.
-- **Storage:** SQLite (`better-sqlite3` atau Drizzle SQLite) untuk metadata proyek, pointer task, dan log keputusan + penyimpanan artefak Markdown terisolasi per `user_id` & `project_id`.
-- **Keamanan & Akses:**
-  - Mode publik (read-only untuk katalog skill & framework) + Bearer Token opsional untuk menyimpan Project Memory per pengguna.
-  - Isolasi ketat antar `user_id` dan `project_id`.
+## 2. Kontrak produk
+| ID | Kebutuhan | Status pada baseline production 355048e |
+|---|---|---|
+| R1 | Katalog modular: skill, referensi dan entrypoint; metode dapat digunakan tanpa project/key | Aktif, dua skill |
+| R2 | Wawancara adaptif bila sesuai; aturan, pengecualian, keputusan terbuka, keluaran sesuai bidang; PRD-only diperbolehkan | Aktif pada App Builder, evaluasi perilaku lengkap pending |
+| R3 | Project Memory opsional dan terisolasi; generalisasi konteks lintas bidang | Memori app-oriented aktif; generalisasi kandidat PR #1 |
+| R4 | Pakar/AI membuat atau merevisi draf secara privat; publikasi sukarela dengan review dan hak distribusi | create_module memberi panduan; Studio, improve_module dan alur publikasi lanjutan belum di production |
+| R5 | Learning Lab: kontribusi sesi sukarela, review, hapus, retensi, ekspor privat | Phase 1 aktif menurut laporan deployment; penggunaan nyata belum terverifikasi |
+| R6 | Evaluasi framework, proses dan output terpisah; benchmark lintas model, bukti versi, regresi | Kasus D01–D08 tersedia; evaluator dan benchmark lengkap belum berjalan |
+| R7 | Riset offline dan perbaikan terkontrol, tanpa auto-update atau training dari izin Phase 1 | Rencana; persetujuan, dataset dan evaluasi terpisah |
+| R8 | Distribusi portabel, akses publik tanpa key, isolasi penyimpanan privat, tanpa inference runtime | Remote MCP Gemini terbukti; self-host parity dan lintas model belum lengkap |
 
----
+## 3. Kontrak layanan saat ini
+Node.js 24, TypeScript strict, Express, MCP SDK, Zod, gray-matter, node:sqlite. Service native systemd pada BRIDGE, bind 127.0.0.1:3001, Cloudflare Tunnel → Traefik. Website EN / dan ID /id/, health /health. Endpoint utama https://byoai.biz.id/mcp (Streamable HTTP stateless); alias mcp.byoai.biz.id opsional belum diverifikasi. Tidak ada perubahan DNS/Pages. POST MCP, OPTIONS 204 sesuai CORS, GET/DELETE 405, Host/Origin/Bearer validation; dua origin yang disetujui pada deployment. Detail [deploy/README.md](deploy/README.md).
 
-## 3. Komponen 1: Lapisan Memori & Konteks Proyek
+### A. Katalog dan metode
+Folder skills/<slug>/SKILL.md dengan frontmatter name/description; references/*.md opsional, dimuat saat startup. Resources skill://catalog, skill://<slug>/SKILL.md dan skill://<slug>/references/<file>. Lima tool publik: list_skills, get_skill(name), get_reference(name,file), start_module(module_name,goal), create_module(field,outcome). Dua tool terakhir mengembalikan panduan, bukan membuat proyek/publikasi. Prompts: list_skills, start_discovery(initial_idea), lock_prd(project_id), slice_tasks(project_id), run_next_task(project_id), create_module, start_module. Dukungan prompt/resource berbeda menurut client. App Builder mengikuti discovery adaptif, tidak dibatasi dua langkah.
 
-### A. MCP Tools
-| Tool Name | Input Utama | Fungsi Deterministik |
-| --- | --- | --- |
-| `project_init` | `project_name`, `stack_mode`, `delivery_mode` | Membuat proyek baru, inisialisasi `PROJECT_MEMORY.md`, dan set status di `Gate 0`. |
-| `project_save_artifact` | `project_id`, `artifact_type` (`PRD` \| `TASKS` \| `AGENTS` \| `MEMORY`), `content` | Menyimpan/memperbarui dokumen spesifikasi dan mencatat timestamp revisi. |
-| `project_get_context` | `project_id`, `scope` (`pointer_only` \| `current_phase` \| `full`) | Mengembalikan konteks proyek secara hemat token (default `pointer_only` hanya mengirim Active Pointer, Locked Stack, dan 1 task aktif berikutnya). |
-| `task_complete` | `project_id`, `task_id`, `files_changed[]`, `decision_note` | Menandai `[x]` pada `TASKS.md`, memajukan pointer ke task berikutnya, dan mendeteksi `[CHECKPOINT GATE]` (`gate_reached: true`). |
-| `gate_approve` | `project_id`, `gate_id` | Membuka kunci checkpoint gate setelah user konfirmasi (`"lanjut"`). |
+### B. Project Memory
+Bearer valid membuka lima tool: project_init(project_name,stack_mode,delivery_mode); project_save_artifact(project_id,artifact_type,content) dengan tipe PRD/TASKS/AGENTS/MEMORY; project_get_context(project_id,scope) dengan pointer_only/current_phase/full; task_complete(project_id,task_id,files_changed,decision_note); gate_approve(project_id,gate_id). SQLite memory.sqlite tabel projects berkey owner hash dan id, state JSON. Resource privat /pointer, /prd, /tasks, /log di memory://projects/<id>/; log berisi event state, bukan transkrip. Rotasi key memerlukan desain migrasi; generalisasi belum rilis.
 
-### B. MCP Resources (Read-Only State)
-- `memory://projects/{project_id}/pointer` — Ringkasan super pendek (<300 token).
-- `memory://projects/{project_id}/prd` — Isi `PRD.md`.
-- `memory://projects/{project_id}/tasks` — Isi `TASKS.md`.
-- `memory://projects/{project_id}/log` — Isi `PROJECT_MEMORY.md`.
+### C. Learning Lab
+Jika LEARNING_ENABLED=1: tool learning_prepare membuat draf transkrip yang sudah disanitasi setelah consent eksplisit; /learning.html untuk impor manual, review, submit dan delete melalui tautan capability privat. learning.sqlite terpisah; draf 24 jam, submitted 90 hari, ekspor JSONL lokal hanya submitted belum kedaluwarsa. Tidak ada rekaman otomatis. Consent connector tidak sama dengan consent riset. Fingerprint hash skill/referensi saat capture bukan bukti versi historis yang digunakan. Tidak ada raw dataset publik, training atau auto-update. Lihat [LEARNING_LAB.md](LEARNING_LAB.md).
 
----
+## 4. Acceptance dan non-goals
+- R1/R8: uji anonymous tools, CORS, kompatibilitas client, dan tanpa App Builder bila generalisasi diintegrasikan.
+- R2/R6: kasus D01–D08, dialog pembanding, skor proses/output terpisah dan bukti versi. Bukan sekadar tes transport.
+- R3: isolasi owner, task gate, portability/delete/rotation/restore sebelum memperluas memori.
+- R4: pakar nonprogrammer mampu membuat/revisi draf, menguji dan memilih publikasi; moderasi dan hak distribusi.
+- R5: consent, token salah, origin, expiry, deletion, export isolation, real client flow; bukti dari data sintetis atau kontribusi yang diizinkan.
+- R7: penelitian offline dengan data sah, evaluator terkalibrasi, hasil eksperimen terdokumentasi, review dan PR. Tidak ada inference wajib bagi runtime atau otomatisasi update.
 
-## 4. Komponen 2: Kurasi Best Practice & Multi-Skill Framework
-
-### A. Auto-Discovery Folder `/skills/`
-- Setiap folder di `/skills/<skill-name>/` wajib memiliki `SKILL.md` (dengan frontmatter YAML `name`, `description`) dan opsional folder `references/`.
-- Skill pertama (etalase v1): `skills/guided-app-builder/`.
-- Kontributor open-source cukup mengajukan Pull Request menambah folder skill baru; server otomatis memuatnya saat restart/reload.
-
-### B. MCP Prompts
-| Prompt Name | Argumen Opsional | Fungsi |
-| --- | --- | --- |
-| `list_skills` | `category` | Menampilkan daftar singkat skill (hanya `name` & `description`, hemat token). |
-| `start_discovery` | `initial_idea` | Memicu Stage 1 `guided-app-builder` (2-Step Anti-Interrogation). |
-| `lock_prd` | `project_id` | Memicu Stage 2 + Autopilot Engineering Best Practices. |
-| `slice_tasks` | `project_id` | Memicu Stage 3 (`Phase x Layer`, Frontend-First). |
-| `run_next_task` | `project_id` | Memicu Stage 5 (1 task per giliran, terhubung ke `pointer_only`). |
-
-### C. MCP Resources (Lazy-Loaded)
-- `skill://catalog` — Metadata JSON semua skill di folder `/skills/`.
-- `skill://{skill_name}/SKILL.md` — Instruksi inti skill.
-- `skill://{skill_name}/references/{filename}` — File referensi/template (baru ditarik saat dibutuhkan).
-
----
-
-## 5. Deployment & Operasional di Host Sendiri
-- **Resource Minimal:** 1 vCPU, 512MB RAM.
-- **Layanan bersama:** Cloudflare Tunnel → Traefik → Node.js pada BRIDGE; lihat [deploy/README.md](deploy/README.md).
-  - `byoai.biz.id/` -> katalog statis (`docs/index.html`)
-  - `byoai.biz.id/mcp` -> MCP Server (`localhost:3001`)
-- **Process Manager aktual:** systemd (`byoai.service`). Alternatif proxy dan process manager tetap memungkinkan untuk self-hosting.
-- **Health Check:** Endpoint `GET /health` mengembalikan `{ status: "ok", skills_loaded: N }`.
+Bukan chatbot baru, penyedia model, platform App Builder eksklusif, perekam percakapan otomatis atau marketplace prompt. Jangan menjanjikan aplikasi siap produksi/validasi pakar tanpa bukti. Prioritas dan status fitur terpisah di roadmap; pause berlaku sampai pemilik melanjutkan.
