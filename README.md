@@ -7,7 +7,17 @@
 - **Hemat Konteks (*Lazy-Loading*):** Template panjang tidak dimuat di awal percakapan, melainkan ditarik bertahap tepat saat dibutuhkan.
 - **Modular & Open-Source:** Siapa saja bisa menambah *skill* baru cukup dengan menambahkan satu folder di `/skills/<nama-skill>/`.
 
-## Lokal
+## Free SaaS — gunakan tanpa instalasi server
+
+- Website dan katalog: [byoai.biz.id](https://byoai.biz.id/).
+- Remote MCP (Streamable HTTP): `https://byoai.biz.id/mcp`.
+- Health check: [byoai.biz.id/health](https://byoai.biz.id/health).
+
+Gunakan klien AI yang mendukung MCP. Akses katalog dan prompt tersedia tanpa kunci; memori proyek memerlukan kunci yang disediakan pengelola. BYOAI tidak menagih biaya token model; biaya dan batas pemakaian AI mengikuti penyedia pilihan pengguna. Instalasi mandiri tetap tersedia.
+
+Deployment layanan bersama menggunakan Cloudflare Tunnel, Traefik dan Node.js di BRIDGE; lihat [panduan deployment](deploy/README.md). Subdomain MCP bukan endpoint utama dan hanya digunakan setelah dikonfigurasi dan diverifikasi.
+
+## Lokal (self-hosted)
 
 Node.js 24, npm. Jalankan dari root repo.
 
@@ -17,7 +27,7 @@ npm run build
 npm start
 ```
 
-Cek http://127.0.0.1:3001/health dan gunakan Streamable HTTP di http://127.0.0.1:3001/mcp dari klien desktop. Katalog statis ada di docs/index.html. Domain di PRD adalah target. Server hanya menerima koneksi loopback tanpa header Origin. Jangan publikasikan database.
+Cek http://127.0.0.1:3001/health dan gunakan Streamable HTTP di http://127.0.0.1:3001/mcp dari klien desktop. Katalog statis ada di docs/index.html. Konfigurasi lokal menggunakan loopback; deployment remote menggunakan allowlist host dan Origin sesuai panduan deployment. Jangan publikasikan database.
 
 Tanpa token hanya katalog dan prompt. Untuk memori lokal, salin .env.example ke .env dan isi API_KEY_OPTIONAL dengan kunci acak panjang yang berbeda per pengguna, dipisahkan koma. Jalankan node --env-file=.env dist/server.js dan atur Authorization Bearer di klien. Identitas SQLite mengikuti hash kunci sehingga rotasi memerlukan migrasi. Cadangkan data/ secara privat.
 
