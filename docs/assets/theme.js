@@ -9,10 +9,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     const control = document.getElementById("theme-select");
     if (!control) return;
-    const icon = document.getElementById("brand-favicon");
     const sync = () => {
       control.value = root.dataset.theme;
-      if (icon) icon.href = new URL(root.dataset.theme === "dark" ? "icon-dark.svg" : root.dataset.theme === "light" ? "icon.svg" : "favicon.svg", new URL(icon.dataset.base, document.baseURI)).href;
     };
     sync();
     control.closest(".theme-control").hidden = false;
