@@ -33,7 +33,13 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 printf 'lokal   : '; curl -fsS http://127.0.0.1:3001/health; echo
-printf 'traefik : '; curl -fsS -H 'Host: byoai.biz.id' http://127.0.0.1/health; echo
+for _ in $(seq 1 20); do
+  if ROUTE=$(curl -fsS --max-time 2 -H 'Host: byoai.biz.id' http://127.0.0.1/health 2>/dev/null); then
+    printf 'traefik : %s\n' "$ROUTE"
+    break
+  fi
+  sleep 1
+done
 printf 'katalog : '; curl -fsS -o /dev/null -w '%{http_code}\n' -H 'Host: byoai.biz.id' http://127.0.0.1/
 
 echo
