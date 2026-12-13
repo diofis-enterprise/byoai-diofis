@@ -133,11 +133,16 @@
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #13765b; outline-offset: 4px; }
     @media (max-width: 760px) { .concept-grid, .concept-grid.two { grid-template-columns: 1fr; } }
   </style>
+  <link id="brand-favicon" rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" data-base="../assets/brand/" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <script src="../assets/theme.js"></script>
   </head>
   <body>
   <nav>
-    <strong>✳ BYOAI</strong
-    ><div class="languages" aria-label="Bahasa"><a href="../" lang="en" hreflang="en">English</a><a href="./" lang="id" hreflang="id" aria-current="page">Indonesia</a><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a></div>
+    <a class="brand-home" href="./" aria-label="BYOAI"><span class="brand-mark" aria-hidden="true"></span></a>
+    <div class="nav-tools"><div class="languages" aria-label="Bahasa"><a href="../" lang="en" hreflang="en">English</a><a href="./" lang="id" hreflang="id" aria-current="page">Indonesia</a><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a></div>
+      <label class="theme-control" hidden>Tema <select id="theme-select"><option value="system">Sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label>
+    </div>
   </nav>
   <header>
     <small>BRING YOUR OWN AI / FREE SAAS / MCP</small>
@@ -195,7 +200,7 @@
     
   </section>
   <div class="guide-grid">
-    <article style="grid-column: 1/-1; background: #f5dfac">
+    <article class="expert-guide" style="grid-column: 1/-1">
       <small>UNTUK PAKAR / MODULE AUTHOR</small>
       <h2>Metode apa yang ingin kamu ajarkan?</h2>
       <p>
