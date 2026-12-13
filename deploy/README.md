@@ -30,8 +30,50 @@ Skrip memasang:
 | `https://byoai.biz.id/mcp` | MCP Streamable HTTP |
 | `https://mcp.byoai.biz.id/mcp` | Idem (setelah hostname publik ditambahkan di dashboard Cloudflare Tunnel) |
 
-Klien desktop (Cursor, Claude Code, Codex) mengirim `Authorization: Bearer <kunci>`
-bila `API_KEY_OPTIONAL` diisi. Tanpa kunci hanya katalog/prompt yang tersedia.
+## MCP: publik vs terautentikasi
+
+Tanpa `Authorization`, klien mendapat permukaan **read-only**:
+
+| Tool | Isi |
+| --- | --- |
+| `list_skills` | Katalog skill (nama + deskripsi) |
+| `get_skill` | Isi `skill://<name>/SKILL.md` |
+| `get_reference` | Isi `skill://<name>/references/<file>` |
+| `start_module` | Panduan memulai modul (teks, tanpa state) |
+| `create_module` | Panduan authoring modul (teks, tanpa state) |
+
+Tidak ada tool publik yang menulis tabel `projects`; `create_module` hanya
+mengembalikan panduan `skill://module-author/SKILL.md`.
+
+Dengan `Authorization: Bearer <kunci>`, lima tool memori proyek ditambahkan:
+`project_init`, `project_save_artifact`, `project_get_context`, `task_complete`,
+`gate_approve`. Data diisolasi per kunci (hash SHA-256 header Authorization),
+jadi kunci lain tidak dapat membaca atau mengubah proyek.
+
+Prompt dan resource lama tetap tersedia untuk klien yang mendukungnya
+(`list_skills`, `start_discovery`, `lock_prd`, `slice_tasks`, `run_next_task`,
+`create_module`, `start_module`, serta `skill://…`).
+
+## CORS dan metode HTTP
+
+- Allowlist ketat: `https://gemini.google.com` dan `https://byoai.biz.id`.
+  `ALLOWED_ORIGINS` dapat menimpanya; wildcard tidak didukung.
+- `OPTIONS /mcp` -> `204` + header CORS untuk origin yang diizinkan, `403`
+  untuk origin lain.
+- `GET`/`DELETE /mcp` -> `405` dengan `Allow: POST` (server stateless, tanpa
+  stream SSE dan tanpa sesi).
+- `POST /mcp` tetap memeriksa Host, Origin, dan Bearer.
+
+## Catatan rekonsiliasi PR #1
+
+PR #1 (`feat/multidomain-modules`) juga mengubah `src/server.ts`, `check.mjs`,
+`test.sh`, dan dokumen. Saat merekonsiliasi, pertahankan:
+
+- lima tool publik read-only dan lima tool memori terautentikasi;
+- allowlist CORS ketat dan perilaku `405` untuk GET/DELETE;
+- prompt dan resource yang sudah ada.
+
+Jangan menimpa bagian ini dengan versi lama dari branch tersebut.
 
 ## Verifikasi
 
