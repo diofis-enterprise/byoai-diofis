@@ -1,0 +1,10 @@
+# Research data contract v0.1
+
+## Executable fixture format
+benchmarks.json is version 1, source synthetic_fixture, label_status illustrative_unvalidated. cases contains id, group, expected, answer_bank, variants. Each variant has id, turns (ordered [role,text] pairs), process (pass/fail), output (pass/fail/not_applicable), reason. Related scenario families share group to avoid train/test leakage. All text in these checked-in fixtures is authored synthetic; no actual customer data.
+
+## Future execution/evaluation record (not implemented)
+Record experiment/session identifier, scenario family, source kind (authored synthetic / AI-generated simulated / consented real), framework slug, immutable execution revision or unknown, capture fingerprint separately, client/model/settings, language/domain, completeness, visible transcript and output references, outcome, rubric version and annotation IDs. For paired runs record pair ID and fixed answer bank. Record permission scope, expiry and withdrawal lineage for private records. Split by scenario family and related session/participant before feature engineering; use train-only fitted transforms, held-out evaluation, and separate model/version checks. Never use labels, reviewer rationale, or answer-bank targets as inference features.
+
+## Learning Lab compatibility and guardrail
+Existing learning-export.mjs emits approved unexpired records with id, revision (capture-time fingerprint only), purpose, source (mcp/manual), created_at, submitted_at, expires_at, payload. payload contains framework, client, optional model/domain, language, outcome, completeness, turns (role/text objects), optional feedback. Mapping to future records requires provenance review, not guessing execution version. Do not add a production reader or import private exports in this phase. Phase 1 consent is for quality research/evaluation, not training or external processing. Training real data requires separate authorization, documented permissions and retention/withdrawal handling including derived artifacts. No raw private records or fitted artifacts in Git.
