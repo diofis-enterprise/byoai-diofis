@@ -1,5 +1,7 @@
 # KICKSTART_AGENT.md — Panduan Build & Deploy untuk AI Agent
 
+Bahasa Indonesia | [English](KICKSTART_AGENT.en.md)
+
 Halo AI Agent. Tugas awal dokumen ini adalah membangun **BYOAI Multi-Skill MCP Hub** (`https://byoai.biz.id/` dan `https://byoai.biz.id/mcp`) berdasarkan `PRD.md` dan folder `skills/` yang sudah tersedia di repositori ini.
 
 Deployment layanan bersama sudah memiliki konfigurasi BRIDGE, Cloudflare Tunnel dan Traefik di [deploy/README.md](deploy/README.md). Jangan melakukan deployment ulang, mengganti DNS atau mengaktifkan GitHub Pages dari panduan starter ini. Verifikasi checkout, status layanan dan otorisasi sebelum perubahan produksi.
@@ -37,7 +39,7 @@ Deployment layanan bersama sudah memiliki konfigurasi BRIDGE, Cloudflare Tunnel 
 ### Tahap 4: Transport HTTP/SSE & Health Check
 1. Ekspos MCP Server via Streamable HTTP / SSE pada endpoint `/mcp` di port `3001` (atau `process.env.PORT`).
 2. Tambahkan endpoint `GET /health` yang mengembalikan `{ "status": "ok", "skills_loaded": <jumlah> }`.
-3. Buat halaman katalog statis sederhana di `docs/index.html` untuk `byoai.biz.id` yang menampilkan daftar skill aktif dan snippet konfigurasi JSON MCP.
+3. Buat halaman katalog statis sederhana di `docs/index.html` untuk `byoai.biz.id` yang menampilkan daftar skill aktif dan snippet konfigurasi JSON MCP. Jaga keselarasan versi Inggris dan Indonesia.
 
 ### Tahap 5: Verifikasi & Deployment di Host
 1. Jalankan `npm run build` dan pastikan zero TypeScript error.
