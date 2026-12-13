@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
+  <head>
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
   <title>BYOAI — Free SaaS &amp; AI Skill Catalog | Diofis Enterprise</title>
-  <meta name="description" content="BYOAI: open-source AI skill catalog and free MCP service. Bring your own AI or self-host." />
+  <meta name="description" content="Bring your own AI and share your expertise. BYOAI connects everyday users with reusable, expert-improvable methods through a free MCP service and self-hostable open-source software." />
   <link rel="canonical" href="https://byoai.biz.id/" />
   <link rel="alternate" hreflang="en" href="https://byoai.biz.id/" />
   <link rel="alternate" hreflang="id" href="https://byoai.biz.id/id/" />
@@ -55,7 +56,7 @@
     p {
       max-width: 580px;
     }
-    main {
+    .guide-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
@@ -107,14 +108,33 @@
       gap: 12px;
     }
     @media (max-width: 760px) {
-      main {
+      .guide-grid {
         grid-template-columns: 1fr;
       }
       header {
         padding: 38px 0;
       }
     }
+  
+    .concept-section { padding: 32px 0; border-top: 1px solid #bccbc3; }
+    .concept-section > h2 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 12px; }
+    .concept-section > p, .concept-section .note, header p { max-width: 75ch; }
+    .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+    .concept-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .concept-card { background: #e7eee4; border: 1px solid #bccbc3; padding: 20px; border-radius: 14px; min-width: 0; }
+    .concept-card h3 { margin: 0 0 8px; line-height: 1.2; }
+    .concept-card p { margin: 0; }
+    .concept-card blockquote { margin: 10px 0; font-weight: 600; }
+    .tagline, .note { font-size: 15px; color: #36564b; }
+    .method-cycle { padding-left: 1.5rem; line-height: 1.8; }
+    .faq details { border-bottom: 1px solid #bccbc3; padding: 14px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq details p { margin-bottom: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #13765b; outline-offset: 4px; }
+    @media (max-width: 760px) { .concept-grid, .concept-grid.two { grid-template-columns: 1fr; } }
   </style>
+  </head>
+  <body>
   <nav>
     <strong>✳ BYOAI</strong
     ><div class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="./id/" lang="id" hreflang="id">Indonesia</a><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a></div>
@@ -122,13 +142,59 @@
   <header>
     <small>BRING YOUR OWN AI / FREE SAAS / MCP</small>
     <h1>Bring your own AI.<br /><em>Share your expertise.</em></h1>
-    <p>
-      Use the AI you already have to build applications or turn your
-      working methods into reusable team guides. Access the BYOAI catalog and
-      prompts without installing a server. Model costs depend on your AI provider.
-    </p>
+    <p>You already have an AI. What you may be missing is a reliable method for getting from an everyday question to a result you can actually check. BYOAI brings reusable working methods into your existing AI, so you do not need to buy another AI subscription just to follow a better process.</p>
+    <p class="tagline">Free shared service · Open-source software · Self-hosting available</p>
+    <a class="cta" href="#concept">Explore the concept</a>
+    <a class="cta" href="#connect">Connect your AI</a>
   </header>
   <main>
+  <section class="concept-section" id="concept" aria-labelledby="concept-title">
+    <h2 id="concept-title">What is BYOAI?</h2>
+    <p>BYOAI (Bring Your Own AI) is a library of working methods, delivered through the Model Context Protocol (MCP). It is not a new chatbot or AI model. Your AI remains the conversation partner; BYOAI supplies instructions, reference material, templates and optional project memory.</p>
+    <div class="concept-grid">
+      <div class="concept-card"><h3>Your AI</h3><p>Conducts the conversation and reasoning using your own model access.</p></div>
+      <div class="concept-card"><h3>BYOAI</h3><p>Provides relevant skills and references when needed, without running its own model.</p></div>
+      <div class="concept-card"><h3>Your result</h3><p>A reviewable specification, analysis, guide or plan, depending on the chosen method.</p></div>
+    </div>
+  </section>
+  <section class="concept-section" id="participate" aria-labelledby="participate-title">
+    <h2 id="participate-title">Two ways to take part</h2>
+    <p>The same ecosystem serves people who need better results and practitioners who want to make those results better.</p>
+    <div class="concept-grid two">
+      <div class="concept-card"><h3>I have a problem to solve</h3><p>Describe your goal in ordinary language. Let your AI ask the important questions, identify missing information and show assumptions. Review the outcome and decide whether to proceed. You do not have to become a programmer to clarify an app idea.</p></div>
+      <div class="concept-card"><h3>I have expertise to share</h3><p>Use your own AI to explain how you make decisions, which answers change the next question, what exceptions matter and how to check the result. Create a draft module or propose a correction to an existing method. Coding is not required to draft a contribution; public submission currently uses GitHub and maintainer review.</p></div>
+    </div>
+  </section>
+  <section class="concept-section" id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Better questions, not just better templates</h2>
+    <p>A skill guides how the AI interviews, interprets and verifies. A document template is only one part of that method.</p>
+    <div class="concept-grid two">
+      <div class="concept-card"><h3>App building</h3><blockquote>“I need a point-of-sale app.”</blockquote><p>A useful interview asks who can authorize a refund after a shift closes, and how that affects cash, stock and audit records. Unresolved policy should stay visible in the specification, rather than becoming an invented business rule.</p></div>
+      <div class="concept-card"><h3>Operations and mining</h3><blockquote>“Why did production fall below target?”</blockquote><p>If two units each stop for 20 minutes with 10 minutes of overlap, the affected calendar time is 30 minutes, but the total unit downtime is 40 unit-minutes. Neither alone proves production loss. A good method makes that distinction explicit.</p></div>
+    </div>
+    <p class="note">These are illustrative examples of the intended methodology, not a claim that all such workflows are already available. App Builder and expert authoring are the initial guides; broader domain coverage is under development.</p>
+  </section>
+  <section class="concept-section" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Expertise can improve over time</h2>
+    <p>A module may begin as an AI-generated draft. Practitioners can strengthen it with real decision rules, exceptions and synthetic test cases. The goal is to compare the old and proposed methods on the same cases before publishing a revision.</p>
+    <ol class="method-cycle"><li>Draft a method</li><li>Add expert corrections</li><li>Test normal, edge and incomplete-input cases</li><li>Review and improve</li></ol>
+    <p>AI-generated, community-reviewed, expert-enhanced, expert-validated and field-tested are different kinds of evidence. A draft or a successful technical test does not establish expert validation. Versioned quality labels and automatic module composition are roadmap goals, not current certifications.</p>
+  </section>
+  <section class="concept-section" id="free" aria-labelledby="free-title">
+    <h2 id="free-title">Why the service can be free</h2>
+    <p>BYOAI does not run model inference on its server. Your AI client uses your own model access; BYOAI serves reusable instructions and optional state. This keeps model token costs off the shared service.</p>
+    <div class="concept-grid">
+      <div class="concept-card"><h3>Free shared service</h3><p>Use the public catalog and prompts without a BYOAI subscription or server installation. Project memory requires operator-provided access; capacity limits may apply.</p></div>
+      <div class="concept-card"><h3>Open-source and self-hostable</h3><p>Run the service on your own infrastructure if you prefer. You manage hosting and model costs. The goal is to keep the core workflow available without dependency on Diofis.</p></div>
+      <div class="concept-card"><h3>Your AI, your responsibility</h3><p>Your AI provider's charges, limits and data policies still apply. Review outputs yourself; use fictional or sanitized examples for public contributions.</p></div>
+    </div>
+  </section>
+  <section class="concept-section" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Start with the guides available today</h2>
+    <p>Connect an appropriate MCP client or read the open guides. More modules and contribution tools will follow as they are developed and validated.</p>
+    
+  </section>
+  <div class="guide-grid">
     <article style="grid-column: 1/-1; background: #f5dfac">
       <small>FOR EXPERTS / MODULE AUTHOR</small>
       <h2>What method would you like to teach?</h2>
@@ -173,7 +239,7 @@
         >View template</a
       >
     </article>
-    <article>
+    <article id="connect">
       <small>02 / REMOTE MCP CONNECTION</small>
       <h2>Connect via MCP</h2>
       <p>
@@ -194,6 +260,14 @@
         Copy configuration
       </button>
     </article>
+  </div>
+  <section class="concept-section faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details><summary>Do I need to switch AI providers?</summary><p>No. Use an MCP-compatible client that supports the remote transport and the resources or prompts you need. Compatibility varies by client. You can also read the skill files directly and use the guidance manually.</p></details>
+    <details><summary>Is BYOAI only for building apps?</summary><p>No. App Builder is the first featured guide. The wider concept includes analysis, operational decisions and other specialist methods; additional modules are planned.</p></details>
+    <details><summary>Can I contribute without coding?</summary><p>Yes, you can draft a method with your own AI using the module-author guide. GitHub-based submission and maintainer review are the current publication path. A more accessible expert contribution flow is being developed.</p></details>
+    <details><summary>Is every guide validated by experts?</summary><p>No. Treat draft instructions and AI outputs as unverified unless there is evidence for the particular version and use case. Do not share confidential or personal data in public contributions.</p></details>
+  </section>
   </main>
   <footer>
     Diofis Enterprise
@@ -217,4 +291,5 @@
       }
     }
   </script>
+  </body>
 </html>
