@@ -19,8 +19,12 @@ const allowedHosts = new Set(
 );
 // Klien desktop tidak mengirim Origin. Hanya origin yang didaftarkan eksplisit
 // (mis. klien web) yang boleh lewat; selain itu tetap ditolak seperti semula.
+// Dua origin di bawah adalah satu-satunya yang disetujui; ALLOWED_ORIGINS dapat
+// menimpanya, tetapi tidak pernah menjadi wildcard.
+const DEFAULT_ALLOWED_ORIGINS =
+  "https://gemini.google.com,https://byoai.biz.id";
 const allowedOrigins = new Set(
-  (process.env.ALLOWED_ORIGINS || "")
+  (process.env.ALLOWED_ORIGINS || DEFAULT_ALLOWED_ORIGINS)
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean),
@@ -30,7 +34,7 @@ db.exec(
   "CREATE TABLE IF NOT EXISTS projects(owner TEXT,id TEXT,state TEXT,PRIMARY KEY(owner,id))",
 );
 const resources = new Map<string, string>();
-const catalog = [];
+const catalog: { name: string; description: string }[] = [];
 for (const folder of readdirSync("skills")) {
   const root = "skills/" + folder;
   if (!existsSync(root + "/SKILL.md")) continue;
@@ -75,6 +79,27 @@ const id = { project_id: z.string().uuid() };
 const result = (v: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(v) }],
 });
+const textResult = (text: string) => ({
+  content: [{ type: "text" as const, text }],
+});
+// Dipakai bersama oleh prompt dan tool publik agar panduannya tidak duplikat.
+const skillUri = (name: string) => "skill://" + name + "/SKILL.md";
+function skillBody(name: string) {
+  const text = resources.get(skillUri(name));
+  if (!text) throw Error("Unknown module. Read skill://catalog");
+  return text;
+}
+function moduleAuthoring(field: string, outcome: string) {
+  return (
+    "Read skill://module-author/SKILL.md and guide the expert in their language. Field and desired outcome: " +
+    JSON.stringify({ field, outcome })
+  );
+}
+function moduleStart(moduleName: string, goal: string) {
+  const uri = skillUri(moduleName);
+  if (!resources.has(uri)) throw Error("Unknown module. Read skill://catalog");
+  return "Read " + uri + " and follow its workflow for this goal: " + goal;
+}
 function server(owner: string) {
   const s = new McpServer({ name: "byoai", version: "0.1.0" });
   for (const [uri, text] of resources)
@@ -107,19 +132,28 @@ function server(owner: string) {
       ),
     );
   s.prompt("create_module", { field: str, outcome: str }, (a) =>
-    prompt(
-      "Read skill://module-author/SKILL.md and guide the expert in their language. Field and desired outcome: " +
-        JSON.stringify(a),
-    ),
+    prompt(moduleAuthoring(a.field, a.outcome)),
   );
-  s.prompt("start_module", { module_name: str, goal: str }, (a) => {
-    const uri = "skill://" + a.module_name + "/SKILL.md";
-    if (!resources.has(uri))
-      throw Error("Unknown module. Read skill://catalog");
-    return prompt(
-      "Read " + uri + " and follow its workflow for this goal: " + a.goal,
+  s.prompt("start_module", { module_name: str, goal: str }, (a) =>
+    prompt(moduleStart(a.module_name, a.goal)),
+  );
+  // Tool publik read-only: katalog, isi skill/reference, dan panduan authoring.
+  // Tidak ada akses ke tabel projects; create_module hanya mengembalikan teks.
+  s.tool("list_skills", {}, () => result(catalog));
+  s.tool("get_skill", { name: str }, (a) => textResult(skillBody(a.name)));
+  s.tool("get_reference", { name: str, file: str }, (a) => {
+    const text = resources.get(
+      "skill://" + a.name + "/references/" + a.file,
     );
+    if (!text) throw Error("Unknown reference. Read skill://catalog");
+    return textResult(text);
   });
+  s.tool("start_module", { module_name: str, goal: str }, (a) =>
+    textResult(moduleStart(a.module_name, a.goal)),
+  );
+  s.tool("create_module", { field: str, outcome: str }, (a) =>
+    textResult(moduleAuthoring(a.field, a.outcome)),
+  );
   if (!owner) return s;
   function read(key: string) {
     const row = db
@@ -231,6 +265,39 @@ const port = Number(process.env.PORT || 3001);
 app.get("/health", (_, res) =>
   res.json({ status: "ok", skills_loaded: catalog.length }),
 );
+// CORS ketat: hanya origin di ALLOWED_ORIGINS yang mendapat header CORS.
+// Preflight dijawab 204; origin lain ditolak 403 (tanpa wildcard).
+app.use("/mcp", (req, res, next) => {
+  const origin = req.headers.origin;
+  if (!origin) {
+    if (req.method === "OPTIONS") {
+      res.setHeader("Allow", "POST");
+      return void res.sendStatus(204);
+    }
+    return next();
+  }
+  res.setHeader("Vary", "Origin");
+  if (!allowedOrigins.has(origin)) return void res.sendStatus(403);
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Access-Control-Allow-Methods", "POST, GET, DELETE, OPTIONS");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization, MCP-Protocol-Version, MCP-Session-Id, Last-Event-ID",
+  );
+  res.setHeader("Access-Control-Max-Age", "600");
+  if (req.method === "OPTIONS") return void res.sendStatus(204);
+  next();
+});
+// Server stateless: tidak ada stream SSE untuk GET dan tidak ada sesi untuk
+// DELETE. Spesifikasi Streamable HTTP membolehkan 405 Method Not Allowed.
+app.get("/mcp", (_, res) => {
+  res.setHeader("Allow", "POST");
+  res.sendStatus(405);
+});
+app.delete("/mcp", (_, res) => {
+  res.setHeader("Allow", "POST");
+  res.sendStatus(405);
+});
 app.post("/mcp", express.json({ limit: "1mb" }), async (req, res) => {
   if (
     !allowedHosts.has(req.hostname.toLowerCase()) ||
