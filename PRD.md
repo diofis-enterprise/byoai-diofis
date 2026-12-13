@@ -2,9 +2,12 @@
 
 ## 1. Ringkasan Produk & Tujuan
 - **Nama Proyek:** `byoai-mcp-hub`
+- **Distribusi:** Free SaaS di `byoai.biz.id` dan opsi open-source self-hosted. Pengguna membawa AI sendiri; biaya model mengikuti penyedia pengguna.
 - **Domain:**
   - `https://byoai.biz.id` — Katalog open-source, dokumentasi, dan panduan koneksi ke berbagai client AI.
-  - `https://mcp.byoai.biz.id/mcp` — Endpoint Remote MCP Server.
+  - `https://byoai.biz.id/mcp` — Endpoint Remote MCP utama.
+  - `https://byoai.biz.id/health` — Health check.
+  - `https://mcp.byoai.biz.id/mcp` — Alias opsional, hanya setelah konfigurasi dan verifikasi.
 - **Konsep Utama (BYOAI / Zero-Token Server):** MCP Server open-source yang di-host di mesin/VPS sendiri tanpa memanggil API LLM sama sekali. Seluruh pemakaian token murni ditanggung client AI milik pengguna (Cursor, Claude Code, Windsurf, Codex, Gemini, dll.).
 - **Dua Pilar Inti:**
   1. **Lapisan Memori & Konteks Proyek:** Menyimpan, melacak, dan menyajikan state proyek (`PRD.md`, `TASKS.md`, `PROJECT_MEMORY.md`, pointer task aktif, dan status checkpoint gate).
@@ -16,7 +19,7 @@
 - **Runtime:** Node.js (v20+) + TypeScript (`strict: true`)
 - **MCP SDK:** `@modelcontextprotocol/sdk`
 - **Transport:**
-  - **Streamable HTTP / SSE:** Untuk akses remote di `https://mcp.byoai.biz.id/mcp`.
+  - **Streamable HTTP / SSE:** Untuk akses remote di `https://byoai.biz.id/mcp`.
   - **Stdio (opsional):** Untuk pengujian lokal / self-host via `npx`.
 - **Storage:** SQLite (`better-sqlite3` atau Drizzle SQLite) untuk metadata proyek, pointer task, dan log keputusan + penyimpanan artefak Markdown terisolasi per `user_id` & `project_id`.
 - **Keamanan & Akses:**
@@ -69,8 +72,8 @@
 
 ## 5. Deployment & Operasional di Host Sendiri
 - **Resource Minimal:** 1 vCPU, 512MB RAM.
-- **Reverse Proxy:** Caddy atau Nginx dengan TLS/HTTPS otomatis:
-  - `byoai.biz.id` -> static web catalog (`/web`)
-  - `mcp.byoai.biz.id` -> MCP Server (`localhost:3001`)
-- **Process Manager:** `pm2` atau Docker Compose dengan restart policy `unless-stopped`.
+- **Layanan bersama:** Cloudflare Tunnel → Traefik → Node.js pada BRIDGE; lihat [deploy/README.md](deploy/README.md).
+  - `byoai.biz.id/` -> katalog statis (`docs/index.html`)
+  - `byoai.biz.id/mcp` -> MCP Server (`localhost:3001`)
+- **Process Manager aktual:** systemd (`byoai.service`). Alternatif proxy dan process manager tetap memungkinkan untuk self-hosting.
 - **Health Check:** Endpoint `GET /health` mengembalikan `{ status: "ok", skills_loaded: N }`.
