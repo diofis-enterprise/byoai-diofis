@@ -21,6 +21,10 @@ Designed to be **platform-neutral (BYOAI)** and **MCP-ready**: can be used as te
 - **Lazy-Load Templates:** Do NOT load or dump full artifact schemas (`references/artifact-templates.md` or equivalent MCP `Resources`) during Stage 1 discovery. Fetch them only when entering Stage 2 (`PRD.md`) or Stage 3 (`TASKS.md`).
 - **MCP Integration (When Connected):** If authorized Project Memory tools are available, read/write `PRD.md`, `TASKS.md`, and `PROJECT_MEMORY.md` state via the provided MCP tools/resources instead of asking the user to manually copy-paste files. Otherwise, fall back cleanly to conversation context, available local workspace files or copy-ready Markdown blocks.
 
+## Optional Learning Lab contribution
+
+Do not record or send conversations by default. If learning_prepare is available, offer voluntary contribution once at a natural checkpoint (not as a barrier to discovery), or when the user requests it. Follow references/learning-contribution.md: explicit consent, redacted visible transcript preview, temporary draft, and user-controlled browser approval/deletion. Connector permission is not research consent. Never send sensitive data or hidden reasoning. Continue normally if declined or unavailable. No claim that the full conversation is captured.
+
 ## Steps
 
 ### Stage 1: Adaptive discovery (interview before specification)

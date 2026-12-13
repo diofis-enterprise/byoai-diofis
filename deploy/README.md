@@ -32,7 +32,7 @@ Skrip memasang:
 
 ## MCP: publik vs terautentikasi
 
-Tanpa `Authorization`, klien mendapat permukaan **read-only**:
+Tanpa `Authorization`, klien mendapat lima tool framework **read-only**:
 
 | Tool | Isi |
 | --- | --- |
@@ -54,6 +54,10 @@ Prompt dan resource lama tetap tersedia untuk klien yang mendukungnya
 (`list_skills`, `start_discovery`, `lock_prd`, `slice_tasks`, `run_next_task`,
 `create_module`, `start_module`, serta `skill://…`).
 
+## Learning Lab (opt-in)
+
+Set `LEARNING_ENABLED=1` dan `LEARNING_PUBLIC_URL=https://byoai.biz.id` hanya setelah operator memverifikasi kebijakan retensi, akses privat, dan pengujian. Tool tambahan `learning_prepare` tidak menyentuh project memory; membuat draf sementara dengan persetujuan eksplisit. Pengguna membuka halaman review untuk menyetujui kontribusi atau menghapusnya. Lihat [panduan Learning Lab](../LEARNING_LAB.md). Tidak ada perekaman otomatis. Pastikan `data/learning.sqlite` tidak dipublikasikan dan backup privat mengikuti retensi.
+
 ## CORS dan metode HTTP
 
 - Allowlist ketat: `https://gemini.google.com` dan `https://byoai.biz.id`.
@@ -69,7 +73,7 @@ Prompt dan resource lama tetap tersedia untuk klien yang mendukungnya
 PR #1 (`feat/multidomain-modules`) juga mengubah `src/server.ts`, `check.mjs`,
 `test.sh`, dan dokumen. Saat merekonsiliasi, pertahankan:
 
-- lima tool publik read-only dan lima tool memori terautentikasi;
+- lima tool publik read-only, tool opt-in Learning Lab, dan lima tool memori terautentikasi;
 - allowlist CORS ketat dan perilaku `405` untuk GET/DELETE;
 - prompt dan resource yang sudah ada.
 
