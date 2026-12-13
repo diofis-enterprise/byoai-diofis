@@ -1,0 +1,27 @@
+[Unit]
+Description=BYOAI MCP hub (byoai.biz.id)
+Documentation=https://byoai.biz.id
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hendoriku_com
+Group=hendoriku_com
+WorkingDirectory=/home/hendoriku_com/byoai
+EnvironmentFile=/home/hendoriku_com/byoai/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/server.js
+Restart=always
+RestartSec=3
+
+# Hanya bind loopback; trafik publik masuk lewat Traefik.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/hendoriku_com/byoai/data
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

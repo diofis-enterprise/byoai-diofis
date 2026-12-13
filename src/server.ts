@@ -9,6 +9,22 @@ import { z } from "zod";
 
 const dir = process.env.DATA_DIR || "./data";
 mkdirSync(dir, { recursive: true });
+// Saat dilayani Traefik, Host header berisi domain publik. Loopback tetap
+// diterima untuk uji lokal; tambahan host diatur lewat ALLOWED_HOSTS.
+const allowedHosts = new Set(
+  (process.env.ALLOWED_HOSTS || "localhost,127.0.0.1")
+    .split(",")
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean),
+);
+// Klien desktop tidak mengirim Origin. Hanya origin yang didaftarkan eksplisit
+// (mis. klien web) yang boleh lewat; selain itu tetap ditolak seperti semula.
+const allowedOrigins = new Set(
+  (process.env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
+);
 const db = new DatabaseSync(dir + "/memory.sqlite");
 db.exec(
   "CREATE TABLE IF NOT EXISTS projects(owner TEXT,id TEXT,state TEXT,PRIMARY KEY(owner,id))",
@@ -216,7 +232,10 @@ app.get("/health", (_, res) =>
   res.json({ status: "ok", skills_loaded: catalog.length }),
 );
 app.post("/mcp", express.json({ limit: "1mb" }), async (req, res) => {
-  if (req.headers.origin || !["localhost", "127.0.0.1"].includes(req.hostname))
+  if (
+    !allowedHosts.has(req.hostname.toLowerCase()) ||
+    (req.headers.origin && !allowedOrigins.has(req.headers.origin))
+  )
     return void res.sendStatus(403);
   const auth = req.headers.authorization;
   const keys = (process.env.API_KEY_OPTIONAL || "").split(",").filter(Boolean);
@@ -230,4 +249,6 @@ app.post("/mcp", express.json({ limit: "1mb" }), async (req, res) => {
   await s.connect(t);
   await t.handleRequest(req, res, req.body);
 });
+// Katalog statis (docs/index.html) untuk byoai.biz.id.
+app.use(express.static("docs"));
 app.listen(port, "127.0.0.1");

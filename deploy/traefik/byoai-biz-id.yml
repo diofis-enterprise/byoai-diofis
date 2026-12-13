@@ -1,0 +1,77 @@
+# Traefik Dynamic Configuration - BYOAI (byoai.biz.id)
+# Backend native Node.js di 127.0.0.1:3001 (systemd byoai.service).
+# Katalog statis:  https://byoai.biz.id/
+# MCP Streamable:  https://byoai.biz.id/mcp
+#                  https://mcp.byoai.biz.id/mcp (setelah hostname publik
+#                  ditambahkan di dashboard Cloudflare Tunnel)
+#
+# Jalur Cloudflare Tunnel (byoai.biz.id) masuk lewat entrypoint `web` dengan
+# Host publik, jadi router HTTP di bawah ini yang dipakai sehari-hari.
+# Router HTTPS disediakan untuk akses langsung / masa depan.
+
+http:
+  routers:
+    byoai-http:
+      entryPoints:
+        - web
+      rule: "Host(`byoai.biz.id`) || Host(`www.byoai.biz.id`)"
+      service: byoai-backend
+      priority: 10
+      middlewares:
+        - byoai-headers
+
+    byoai-https:
+      entryPoints:
+        - websecure
+      rule: "Host(`byoai.biz.id`) || Host(`www.byoai.biz.id`)"
+      service: byoai-backend
+      priority: 10
+      middlewares:
+        - byoai-headers
+      tls:
+        certResolver: cloudflare
+        domains:
+          - main: byoai.biz.id
+            sans:
+              - "*.byoai.biz.id"
+
+    byoai-mcp-http:
+      entryPoints:
+        - web
+      rule: "Host(`mcp.byoai.biz.id`)"
+      service: byoai-backend
+      priority: 10
+      middlewares:
+        - byoai-headers
+
+    byoai-mcp-https:
+      entryPoints:
+        - websecure
+      rule: "Host(`mcp.byoai.biz.id`)"
+      service: byoai-backend
+      priority: 10
+      middlewares:
+        - byoai-headers
+      tls:
+        certResolver: cloudflare
+        domains:
+          - main: byoai.biz.id
+            sans:
+              - "*.byoai.biz.id"
+
+  services:
+    byoai-backend:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:3001"
+        passHostHeader: true
+
+  middlewares:
+    byoai-headers:
+      headers:
+        customRequestHeaders:
+          X-Forwarded-Proto: "https"
+          X-Forwarded-SSL: "on"
+        stsSeconds: 63072000
+        stsIncludeSubdomains: true
+        stsPreload: true
