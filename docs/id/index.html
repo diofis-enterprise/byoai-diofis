@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="id">
+  <head>
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
   <title>BYOAI — Free SaaS &amp; Katalog Skill AI | Diofis Enterprise</title>
-  <meta name="description" content="BYOAI: katalog skill AI open-source dan layanan MCP gratis. Bawa AI sendiri atau jalankan server secara mandiri." />
+  <meta name="description" content="Bawa AI sendiri dan bagikan keahlian. BYOAI mempertemukan pengguna dengan metode kerja yang dapat disempurnakan pakar melalui layanan MCP gratis dan perangkat lunak open-source yang bisa di-host sendiri." />
   <link rel="canonical" href="https://byoai.biz.id/id/" />
   <link rel="alternate" hreflang="en" href="https://byoai.biz.id/" />
   <link rel="alternate" hreflang="id" href="https://byoai.biz.id/id/" />
@@ -55,7 +56,7 @@
     p {
       max-width: 580px;
     }
-    main {
+    .guide-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
@@ -107,14 +108,33 @@
       gap: 12px;
     }
     @media (max-width: 760px) {
-      main {
+      .guide-grid {
         grid-template-columns: 1fr;
       }
       header {
         padding: 38px 0;
       }
     }
+  
+    .concept-section { padding: 32px 0; border-top: 1px solid #bccbc3; }
+    .concept-section > h2 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 12px; }
+    .concept-section > p, .concept-section .note, header p { max-width: 75ch; }
+    .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+    .concept-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .concept-card { background: #e7eee4; border: 1px solid #bccbc3; padding: 20px; border-radius: 14px; min-width: 0; }
+    .concept-card h3 { margin: 0 0 8px; line-height: 1.2; }
+    .concept-card p { margin: 0; }
+    .concept-card blockquote { margin: 10px 0; font-weight: 600; }
+    .tagline, .note { font-size: 15px; color: #36564b; }
+    .method-cycle { padding-left: 1.5rem; line-height: 1.8; }
+    .faq details { border-bottom: 1px solid #bccbc3; padding: 14px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq details p { margin-bottom: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #13765b; outline-offset: 4px; }
+    @media (max-width: 760px) { .concept-grid, .concept-grid.two { grid-template-columns: 1fr; } }
   </style>
+  </head>
+  <body>
   <nav>
     <strong>✳ BYOAI</strong
     ><div class="languages" aria-label="Bahasa"><a href="../" lang="en" hreflang="en">English</a><a href="./" lang="id" hreflang="id" aria-current="page">Indonesia</a><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a></div>
@@ -122,14 +142,59 @@
   <header>
     <small>BRING YOUR OWN AI / FREE SAAS / MCP</small>
     <h1>Bawa AI kamu.<br /><em>Bagikan keahlianmu.</em></h1>
-    <p>
-      Gunakan AI yang sudah kamu punya untuk membangun aplikasi atau mengubah
-      cara kerjamu menjadi panduan yang bisa dipakai tim. Akses katalog dan
-      prompt BYOAI tanpa instalasi server. Biaya model tetap mengikuti penyedia
-      AI pilihanmu.
-    </p>
+    <p>Kamu sudah punya AI. Yang mungkin belum kamu miliki adalah metode yang membantu AI mengubah pertanyaan sehari-hari menjadi hasil yang benar-benar bisa diperiksa. BYOAI menghadirkan metode kerja yang dapat digunakan kembali ke AI pilihanmu, tanpa harus membeli langganan AI tambahan hanya untuk mengikuti proses yang lebih baik.</p>
+    <p class="tagline">Layanan bersama gratis · Open-source · Bisa di-host sendiri</p>
+    <a class="cta" href="#concept">Kenali konsepnya</a>
+    <a class="cta" href="#connect">Hubungkan AI kamu</a>
   </header>
   <main>
+  <section class="concept-section" id="concept" aria-labelledby="concept-title">
+    <h2 id="concept-title">Apa itu BYOAI?</h2>
+    <p>BYOAI (Bring Your Own AI) adalah pustaka metode kerja yang disalurkan melalui Model Context Protocol (MCP). BYOAI bukan chatbot atau model AI baru. AI pilihanmu tetap menjadi teman berdiskusi; BYOAI menyediakan instruksi, bahan referensi, template dan memori proyek opsional.</p>
+    <div class="concept-grid">
+      <div class="concept-card"><h3>AI pilihanmu</h3><p>Melakukan percakapan dan penalaran menggunakan akses model milikmu.</p></div>
+      <div class="concept-card"><h3>BYOAI</h3><p>Menyediakan skill dan referensi yang relevan saat dibutuhkan, tanpa menjalankan model AI sendiri.</p></div>
+      <div class="concept-card"><h3>Hasil pekerjaanmu</h3><p>Spesifikasi, analisis, panduan atau rencana yang dapat diperiksa, sesuai metode yang dipilih.</p></div>
+    </div>
+  </section>
+  <section class="concept-section" id="participate" aria-labelledby="participate-title">
+    <h2 id="participate-title">Dua cara untuk berpartisipasi</h2>
+    <p>Satu ekosistem untuk pengguna yang membutuhkan hasil lebih baik dan praktisi yang ingin meningkatkan kualitas hasil tersebut.</p>
+    <div class="concept-grid two">
+      <div class="concept-card"><h3>Saya punya masalah yang ingin diselesaikan</h3><p>Ceritakan tujuanmu dengan bahasa sehari-hari. Biarkan AI menggali pertanyaan penting, menemukan informasi yang kurang dan menunjukkan asumsi. Periksa hasilnya dan putuskan apakah akan melanjutkan. Kamu tidak perlu menjadi programmer hanya untuk mematangkan ide aplikasi.</p></div>
+      <div class="concept-card"><h3>Saya punya keahlian yang ingin dibagikan</h3><p>Gunakan AI milikmu untuk menjelaskan cara mengambil keputusan, jawaban yang mengubah pertanyaan berikutnya, pengecualian penting dan cara memeriksa hasil. Buat draf modul atau usulkan koreksi metode yang sudah ada. Tidak perlu coding untuk menyusun draf; pengajuan publik saat ini melalui GitHub dan tinjauan pengelola.</p></div>
+    </div>
+  </section>
+  <section class="concept-section" id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Pertanyaan yang lebih tepat, bukan sekadar template</h2>
+    <p>Skill memandu cara AI mewawancarai, menafsirkan jawaban dan memeriksa hasil. Format dokumen hanya salah satu bagian dari metode tersebut.</p>
+    <div class="concept-grid two">
+      <div class="concept-card"><h3>Pembangunan aplikasi</h3><blockquote>“Saya butuh aplikasi kasir.”</blockquote><p>Wawancara yang baik menggali siapa yang berwenang menyetujui retur setelah shift ditutup, serta dampaknya terhadap kas, stok dan jejak audit. Kebijakan yang belum diputuskan harus tetap terlihat dalam spesifikasi, bukan berubah menjadi aturan bisnis karangan AI.</p></div>
+      <div class="concept-card"><h3>Operasional dan pertambangan</h3><blockquote>“Mengapa produksi di bawah target?”</blockquote><p>Jika dua unit masing-masing berhenti 20 menit dengan irisan 10 menit, waktu kalender terdampak adalah 30 menit, sedangkan total waktu henti unit adalah 40 unit-menit. Keduanya belum membuktikan kehilangan produksi. Metode yang baik membedakan hal tersebut.</p></div>
+    </div>
+    <p class="note">Contoh ini menggambarkan metodologi yang dituju, bukan klaim bahwa semua alur tersebut sudah tersedia. App Builder dan panduan kontribusi pakar adalah panduan awal; cakupan bidang lain masih dikembangkan.</p>
+  </section>
+  <section class="concept-section" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Keahlian dapat terus disempurnakan</h2>
+    <p>Modul dapat berawal dari draf yang disusun AI. Praktisi dapat memperkuatnya dengan aturan keputusan nyata, pengecualian dan kasus uji sintetis. Tujuannya adalah membandingkan metode lama dan usulan pada kasus yang sama sebelum revisi diterbitkan.</p>
+    <ol class="method-cycle"><li>Susun draf metode</li><li>Tambahkan koreksi pakar</li><li>Uji kasus normal, batas dan data kurang</li><li>Tinjau dan sempurnakan</li></ol>
+    <p>Disusun AI, ditinjau komunitas, disempurnakan pakar, divalidasi pakar dan diuji di lapangan adalah jenis bukti yang berbeda. Draf atau tes teknis yang lulus tidak membuktikan validasi pakar. Label mutu per versi dan komposisi modul otomatis merupakan sasaran roadmap, bukan sertifikasi yang sudah tersedia.</p>
+  </section>
+  <section class="concept-section" id="free" aria-labelledby="free-title">
+    <h2 id="free-title">Mengapa layanan ini bisa gratis?</h2>
+    <p>BYOAI tidak menjalankan inferensi model di server. Klien AI menggunakan akses model milikmu; BYOAI menyajikan instruksi yang dapat dipakai ulang dan memori opsional. Karena itu layanan bersama tidak menanggung biaya token model.</p>
+    <div class="concept-grid">
+      <div class="concept-card"><h3>Layanan bersama gratis</h3><p>Gunakan katalog dan prompt publik tanpa langganan BYOAI atau instalasi server. Memori proyek memerlukan akses dari pengelola; batas kapasitas dapat berlaku.</p></div>
+      <div class="concept-card"><h3>Open-source dan self-hostable</h3><p>Jalankan layanan di infrastruktur sendiri jika diinginkan. Kamu mengelola biaya hosting dan model. Tujuannya agar fungsi inti tetap tersedia tanpa ketergantungan pada Diofis.</p></div>
+      <div class="concept-card"><h3>AI kamu, tanggung jawabmu</h3><p>Biaya, batas dan kebijakan data penyedia AI tetap berlaku. Periksa hasilnya sendiri; gunakan contoh fiktif atau yang sudah disamarkan untuk kontribusi publik.</p></div>
+    </div>
+  </section>
+  <section class="concept-section" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Mulai dengan panduan yang sudah tersedia</h2>
+    <p>Hubungkan klien MCP yang sesuai atau baca panduan terbuka. Modul dan alat kontribusi lain akan menyusul seiring pengembangan dan validasi.</p>
+    
+  </section>
+  <div class="guide-grid">
     <article style="grid-column: 1/-1; background: #f5dfac">
       <small>UNTUK PAKAR / MODULE AUTHOR</small>
       <h2>Metode apa yang ingin kamu ajarkan?</h2>
@@ -174,7 +239,7 @@
         >Lihat template</a
       >
     </article>
-    <article>
+    <article id="connect">
       <small>02 / KONEKSI REMOTE MCP</small>
       <h2>Hubungkan lewat MCP</h2>
       <p>
@@ -195,6 +260,14 @@
         Salin konfigurasi
       </button>
     </article>
+  </div>
+  <section class="concept-section faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Pertanyaan umum</h2>
+    <details><summary>Apakah saya harus mengganti penyedia AI?</summary><p>Tidak. Gunakan klien kompatibel MCP yang mendukung transport remote serta resource atau prompt yang dibutuhkan. Dukungan berbeda antar-klien. Kamu juga dapat membaca file skill dan mengikuti panduannya secara manual.</p></details>
+    <details><summary>Apakah BYOAI hanya untuk membuat aplikasi?</summary><p>Tidak. App Builder adalah panduan unggulan pertama. Konsep lebih luas mencakup analisis, keputusan operasional dan metode spesialis lainnya; modul tambahan direncanakan.</p></details>
+    <details><summary>Bisakah saya berkontribusi tanpa coding?</summary><p>Bisa, gunakan AI sendiri untuk menyusun draf metode dengan panduan module-author. Pengajuan melalui GitHub dan tinjauan pengelola adalah jalur publikasi saat ini. Alur kontribusi pakar yang lebih mudah sedang dikembangkan.</p></details>
+    <details><summary>Apakah semua panduan sudah divalidasi pakar?</summary><p>Tidak. Anggap draf instruksi dan hasil AI belum terverifikasi kecuali tersedia bukti untuk versi dan kasus penggunaan tersebut. Jangan membagikan data pribadi atau rahasia dalam kontribusi publik.</p></details>
+  </section>
   </main>
   <footer>
     Diofis Enterprise
@@ -218,4 +291,5 @@
       }
     }
   </script>
+  </body>
 </html>
