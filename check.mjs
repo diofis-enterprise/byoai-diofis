@@ -163,6 +163,22 @@ assert(skills.some((s) => s.name === "module-author"));
 const skill = await call(pub, "get_skill", { name: "guided-app-builder" });
 assert(!skill.isError);
 assert.match(firstText(skill), /# Guided App Builder/);
+assert.match(firstText(skill), /Adaptive discovery \(interview before specification\)/);
+assert.match(firstText(skill), /PPOB \/ pulsa \/ paket data/);
+assert.match(firstText(skill), /PRD only/);
+assert.doesNotMatch(firstText(skill), /stop interrogating|at most 2 light steps/i);
+const discoveryCases = await call(pub, "get_reference", {
+  name: "guided-app-builder",
+  file: "discovery-cases.md",
+});
+assert(!discoveryCases.isError);
+assert.match(firstText(discoveryCases), /D01/);
+assert.match(firstText(discoveryCases), /D08/);
+const skillResource = await pub.readResource({
+  uri: "skill://guided-app-builder/SKILL.md",
+});
+assert.equal(skillResource.contents[0].text, firstText(skill));
+
 
 assert.equal(
   (await call(pub, "get_skill", { name: "does-not-exist" })).isError,
