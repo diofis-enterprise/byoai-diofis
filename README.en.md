@@ -4,9 +4,11 @@
 
 **Bring Your Own AI (BYOAI).** An open-source ecosystem of skills and frameworks based on the Model Context Protocol (MCP), helping non-coders, vibe coders and developers work in a structured way using the AI they already have, without a second subscription or server-side model token charges.
 
+**A cross-domain methodology platform, not just App Builder.** AI and experts may create and improve methods; Learning Lab provides empirical evidence for framework, process and output evaluation. See [vision](PRODUCT_VISION.en.md), [direction](PRODUCT_DIRECTION.en.md), [roadmap](ROADMAP.md) and [checkpoint](PROJECT_MEMORY.md). Feature work is paused.
+
 ## Why BYOAI?
 
-- **Zero server-side model token costs:** The MCP server runs deterministic logic for catalogs, templates and project memory. All AI processing takes place in the user's client (Cursor, Claude Code, Windsurf, Codex, Gemini, etc.).
+- **Zero server-side model token costs:** The MCP server runs deterministic logic for catalogs, templates and project memory. All core-service inference takes place in the user's client (Cursor, Claude Code, Windsurf, Codex, Gemini, etc.).
 - **Context efficiency (lazy loading):** Load long templates only when needed.
 - **Modular and open-source:** Contributors can add a skill under `skills/<skill-name>/`.
 
@@ -16,7 +18,7 @@
 - Remote MCP (Streamable HTTP): `https://byoai.biz.id/mcp`.
 - Health check: [byoai.biz.id/health](https://byoai.biz.id/health).
 
-Use an MCP-compatible AI client. Catalogs and prompts do not require a key; project memory requires a key supplied by the operator. BYOAI does not charge for model tokens; model costs and limits depend on your AI provider. Self-hosting remains available.
+Use an MCP-compatible AI client. Catalogs, prompts and framework tools do not require a key; project memory requires a key supplied by the operator. BYOAI does not charge for model tokens; model costs and limits depend on your AI provider. Self-hosting remains available.
 
 The shared service uses Cloudflare Tunnel, Traefik and Node.js on BRIDGE; see the [deployment guide](deploy/README.md). The MCP subdomain is an optional alias, not the primary endpoint, and requires configuration and verification.
 

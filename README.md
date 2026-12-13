@@ -4,6 +4,8 @@ Bahasa Indonesia | [English](README.en.md)
 
 **Bring Your Own AI (BYOAI).** Ekosistem *skill* dan *framework* open-source berbasis **Model Context Protocol (MCP)** untuk membantu pengguna—dari pemula non-coder hingga *vibe coder* dan developer—bekerja lebih terstruktur menggunakan AI yang sudah mereka miliki sendiri, **tanpa langganan dobel dan tanpa biaya token tambahan di server**.
 
+**Platform metodologi lintas bidang, bukan sekadar App Builder.** AI dan pakar dapat merintis serta memperbaiki metode; Learning Lab menyediakan bukti empiris untuk mengevaluasi framework, proses dan output. Lihat [visi](PRODUCT_VISION.md), [arah produk](PRODUCT_DIRECTION.md), [roadmap](ROADMAP.md) dan [checkpoint](PROJECT_MEMORY.md). Pengembangan fitur sedang dijeda.
+
 ## Kenapa BYOAI?
 - **0% Biaya Token di Server:** Server MCP murni menjalankan logika deterministik (katalog *skill*, template, dan *project memory*). Semua pemrosesan AI berjalan di *client* milik pengguna (Cursor, Claude Code, Windsurf, Codex, Gemini, dll.).
 - **Hemat Konteks (*Lazy-Loading*):** Template panjang tidak dimuat di awal percakapan, melainkan ditarik bertahap tepat saat dibutuhkan.
@@ -15,7 +17,7 @@ Bahasa Indonesia | [English](README.en.md)
 - Remote MCP (Streamable HTTP): `https://byoai.biz.id/mcp`.
 - Health check: [byoai.biz.id/health](https://byoai.biz.id/health).
 
-Gunakan klien AI yang mendukung MCP. Akses katalog dan prompt tersedia tanpa kunci; memori proyek memerlukan kunci yang disediakan pengelola. BYOAI tidak menagih biaya token model; biaya dan batas pemakaian AI mengikuti penyedia pilihan pengguna. Instalasi mandiri tetap tersedia.
+Gunakan klien AI yang mendukung MCP. Akses katalog, prompt dan tool framework tersedia tanpa kunci; memori proyek memerlukan kunci yang disediakan pengelola. BYOAI tidak menagih biaya token model; biaya dan batas pemakaian AI mengikuti penyedia pilihan pengguna. Instalasi mandiri tetap tersedia.
 
 Deployment layanan bersama menggunakan Cloudflare Tunnel, Traefik dan Node.js di BRIDGE; lihat [panduan deployment](deploy/README.md). Subdomain MCP bukan endpoint utama dan hanya digunakan setelah dikonfigurasi dan diverifikasi.
 
