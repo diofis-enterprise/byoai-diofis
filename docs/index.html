@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>BYOAI — Free SaaS &amp; Katalog Skill AI | Diofis Enterprise</title>
-  <meta name="description" content="BYOAI: katalog skill AI open-source dan layanan MCP gratis. Bawa AI sendiri atau jalankan server secara mandiri." />
+  <title>BYOAI — Free SaaS &amp; AI Skill Catalog | Diofis Enterprise</title>
+  <meta name="description" content="BYOAI: open-source AI skill catalog and free MCP service. Bring your own AI or self-host." />
   <link rel="canonical" href="https://byoai.biz.id/" />
+  <link rel="alternate" hreflang="en" href="https://byoai.biz.id/" />
+  <link rel="alternate" hreflang="id" href="https://byoai.biz.id/id/" />
+  <link rel="alternate" hreflang="x-default" href="https://byoai.biz.id/" />
   <style>
     * {
       box-sizing: border-box;
@@ -30,6 +33,8 @@
       color: inherit;
       text-underline-offset: 4px;
     }
+    nav { flex-wrap: wrap; gap: 12px; align-items: center; }
+    .languages { display: flex; flex-wrap: wrap; gap: 12px; }
     header {
       padding: 64px 0;
     }
@@ -112,71 +117,70 @@
   </style>
   <nav>
     <strong>✳ BYOAI</strong
-    ><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a>
+    ><div class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="./id/" lang="id" hreflang="id">Indonesia</a><a href="https://github.com/diofis-enterprise/byoai-diofis">GitHub ↗</a></div>
   </nav>
   <header>
     <small>BRING YOUR OWN AI / FREE SAAS / MCP</small>
-    <h1>Bawa AI kamu.<br /><em>Bagikan keahlianmu.</em></h1>
+    <h1>Bring your own AI.<br /><em>Share your expertise.</em></h1>
     <p>
-      Gunakan AI yang sudah kamu punya untuk membangun aplikasi atau mengubah
-      cara kerjamu menjadi panduan yang bisa dipakai tim. Akses katalog dan
-      prompt BYOAI tanpa instalasi server. Biaya model tetap mengikuti penyedia
-      AI pilihanmu.
+      Use the AI you already have to build applications or turn your
+      working methods into reusable team guides. Access the BYOAI catalog and
+      prompts without installing a server. Model costs depend on your AI provider.
     </p>
   </header>
   <main>
     <article style="grid-column: 1/-1; background: #f5dfac">
-      <small>UNTUK PAKAR / MODULE AUTHOR</small>
-      <h2>Metode apa yang ingin kamu ajarkan?</h2>
+      <small>FOR EXPERTS / MODULE AUTHOR</small>
+      <h2>What method would you like to teach?</h2>
       <p>
-        Misalnya, bagaimana menghitung waktu henti armada saat dua unit berhenti
-        bersamaan? Ceritakan aturan dan contoh kasusnya. AI akan membantumu
-        menyusun draf dan menguji hasilnya.
+        For example, how do you measure fleet downtime when two units stop
+        at the same time? Explain the rules and example cases. AI will help you
+        draft a guide and test the results.
       </p>
       <p>
-        Di klien MCP, pilih <code>create_module</code>. Isi bidang dan hasil
-        yang diinginkan. Gunakan data fiktif. Tinjau draf sebelum mengajukannya
-        lewat GitHub.
+        In your MCP client, choose <code>create_module</code>. Enter your field
+        and intended outcome. Use fictional data. Review the draft before
+        submitting it through GitHub.
       </p>
       <a
         class="cta"
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/module-author/SKILL.md"
-        >Buka panduan pakar ↗</a
+        >Open expert guide ↗</a
       >
       <a
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/module-author/references/template.md"
-        >Contoh kasus</a
+        >Example cases</a
       >
     </article>
     <article>
-      <small>01 / KATALOG SKILL</small>
+      <small>01 / SKILL CATALOG</small>
       <h2>Guided App Builder</h2>
-      <p>Coba mulai dengan kalimat ini di AI kamu setelah memasang skill.</p>
+      <p>Try this prompt in your AI after installing the skill.</p>
       <blockquote>
-        “Saya ingin bikin aplikasi untuk mencatat pesanan warung.”
+        “I want to build an app to record orders for a small shop.”
       </blockquote>
       <p>
-        Jawab dua tahap pertanyaan singkat. Tinjau rancangan aplikasi, lalu
-        setujui setiap tahap sebelum AI melanjutkan.
+        Answer two short stages of questions. Review the app design and
+        approve each stage before the AI continues.
       </p>
       <a
         class="cta"
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/guided-app-builder/SKILL.md"
-        >Buka skill ↗</a
+        >Open skill ↗</a
       >
       <a
         href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/skills/guided-app-builder/references/artifact-templates.md"
-        >Lihat template</a
+        >View template</a
       >
     </article>
     <article>
-      <small>02 / KONEKSI REMOTE MCP</small>
-      <h2>Hubungkan lewat MCP</h2>
+      <small>02 / REMOTE MCP CONNECTION</small>
+      <h2>Connect via MCP</h2>
       <p>
-        Tambahkan endpoint layanan bersama ini ke klien yang mendukung
-        Streamable HTTP. Katalog dan prompt tidak memerlukan kunci; memori
-        proyek memerlukan akses dari pengelola. Untuk menjalankan sendiri,
-        ikuti <a href="https://github.com/diofis-enterprise/byoai-diofis#lokal-self-hosted">panduan self-hosting</a>.
+        Add this shared service endpoint to a client supporting Streamable HTTP.
+        The catalog and prompts do not require a key; project memory requires
+        access from the operator. To run your own server, follow the
+        <a href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/README.en.md#local-self-hosted">self-hosting guide</a>.
       </p>
       <pre id="config">
 {
@@ -187,14 +191,14 @@
   }
 }</pre>
       <button aria-live="polite" onclick="copyConfig(this)">
-        Salin konfigurasi
+        Copy configuration
       </button>
     </article>
   </main>
   <footer>
     Diofis Enterprise
-    <a href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/PRD.md"
-      >Spesifikasi proyek ↗</a
+    <a href="https://github.com/diofis-enterprise/byoai-diofis/blob/main/PRD.en.md"
+      >Project specification ↗</a
     >
   </footer>
   <script>
@@ -203,13 +207,13 @@
         await navigator.clipboard.writeText(
           document.querySelector("pre").textContent,
         );
-        b.textContent = "Tersalin ✓";
+        b.textContent = "Copied ✓";
       } catch {
         let r = document.createRange();
         r.selectNodeContents(document.querySelector("pre"));
         getSelection().removeAllRanges();
         getSelection().addRange(r);
-        b.textContent = "Salin teks terpilih";
+        b.textContent = "Copy selected text";
       }
     }
   </script>
