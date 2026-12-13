@@ -1,6 +1,8 @@
 # KICKSTART_AGENT.md — Panduan Build & Deploy untuk AI Agent
 
-Halo AI Agent. Tugas kamu adalah membangun dan men-deploy **BYOAI Multi-Skill MCP Hub** (`byoai.biz.id` dan `mcp.byoai.biz.id`) berdasarkan `PRD.md` dan folder `skills/` yang sudah tersedia di repositori ini.
+Halo AI Agent. Tugas awal dokumen ini adalah membangun **BYOAI Multi-Skill MCP Hub** (`https://byoai.biz.id/` dan `https://byoai.biz.id/mcp`) berdasarkan `PRD.md` dan folder `skills/` yang sudah tersedia di repositori ini.
+
+Deployment layanan bersama sudah memiliki konfigurasi BRIDGE, Cloudflare Tunnel dan Traefik di [deploy/README.md](deploy/README.md). Jangan melakukan deployment ulang, mengganti DNS atau mengaktifkan GitHub Pages dari panduan starter ini. Verifikasi checkout, status layanan dan otorisasi sebelum perubahan produksi.
 
 ## Prinsip Wajib
 1. **Zero LLM Calls di Server:** Jangan pasang SDK OpenAI/Anthropic/Gemini di server ini. Semua tool/resource/prompt harus 100% deterministik.
@@ -35,10 +37,10 @@ Halo AI Agent. Tugas kamu adalah membangun dan men-deploy **BYOAI Multi-Skill MC
 ### Tahap 4: Transport HTTP/SSE & Health Check
 1. Ekspos MCP Server via Streamable HTTP / SSE pada endpoint `/mcp` di port `3001` (atau `process.env.PORT`).
 2. Tambahkan endpoint `GET /health` yang mengembalikan `{ "status": "ok", "skills_loaded": <jumlah> }`.
-3. Buat halaman katalog statis sederhana di `web/index.html` untuk `byoai.biz.id` yang menampilkan daftar skill aktif dan snippet konfigurasi JSON MCP.
+3. Buat halaman katalog statis sederhana di `docs/index.html` untuk `byoai.biz.id` yang menampilkan daftar skill aktif dan snippet konfigurasi JSON MCP.
 
 ### Tahap 5: Verifikasi & Deployment di Host
 1. Jalankan `npm run build` dan pastikan zero TypeScript error.
 2. Tes lokal `curl http://localhost:3001/health` dan verifikasi list resources/tools MCP.
-3. Siapkan `Dockerfile` + `docker-compose.yml` (atau konfigurasi `pm2` + `Caddyfile` untuk reverse proxy `byoai.biz.id` dan `mcp.byoai.biz.id` dengan HTTPS otomatis).
+3. Gunakan konfigurasi deployment yang sudah tersedia di `deploy/` untuk layanan bersama; alternatif self-hosted tidak menggantikan konfigurasi produksi.
 4. Laporkan ringkasan hasil deploy, endpoint aktif, dan langkah tes cepat ke pemilik server.
